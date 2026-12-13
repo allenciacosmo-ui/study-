@@ -337,6 +337,17 @@ const group2Part6Extra = [
   ["ICC Model Contract for the Sale of Goods (np)", "Hợp đồng mua bán hàng hóa mẫu của ICC", "Standard ICC sales agreement", "", "The ICC Model Contract is divided into Specific Conditions and General Conditions.", "A standardized international sales contract template published by the ICC combining CISG and Incoterms provisions."]
 ];
 
+const group3Part2Extra = [
+  ["Judicial Non-interference (np)", "Nguyên tắc Tòa án không can thiệp bất hợp lý vào trọng tài", "Court non-intervention; Support function of courts", "", "The Law on Commercial Arbitration strictly limits judicial interference in ongoing arbitrations.", "A core principle under Vietnam's Law on Commercial Arbitration 2010 and the UNCITRAL Model Law limiting courts to supportive roles without disrupting ongoing arbitral proceedings."],
+  ["Null and Void, Inoperative or Incapable of Being Performed (phrase)", "Vô hiệu, không thể thực hiện được hoặc bị mất hiệu lực (Thỏa thuận trọng tài)", "Invalid, unenforceable, or lapsed arbitration clause", "", "The court will hear the case only if the arbitration agreement is null and void, inoperative, or incapable of being performed.", "Under Article II(3) of the 1958 New York Convention and Article 6 of Vietnam's LCA, the three sole grounds allowing a court not to refer a dispute to arbitration."],
+  ["Mandatory Arbitration Clause (np)", "Điều khoản trọng tài bắt buộc", "Binding arbitration provision", "", "A mandatory arbitration clause divests national courts of their jurisdiction over the contractual dispute.", "A clause requiring parties to resolve disputes exclusively through arbitration, removing national court jurisdiction."],
+  ["Venue of Hearing vs. Arbitral Seat (np)", "Địa điểm họp/xét xử vật lý so với Trụ sở pháp lý của trọng tài", "Physical meeting place vs. Legal seat / Forum", "", "While the arbitral seat was Singapore, the tribunal held a physical venue of hearing in Hanoi.", "The crucial distinction between the legal seat (determining lex arbitri and award nationality) and the physical venue chosen for hearing convenience."],
+  ["Interim Measures / Provisional Relief (np)", "Các biện pháp khẩn cấp tạm thời", "Injunctions; Temporary protective measures", "", "The arbitral tribunal or competent court may order interim measures to preserve assets.", "Temporary relief such as freezing bank accounts, seizing assets, or prohibiting changes to goods pending a final arbitral award."],
+  ["Arbitrability / Non-arbitrable Dispute (n/np)", "Tính có thể giải quyết bằng trọng tài / Tranh chấp không thuộc thẩm quyền trọng tài", "Capability of settlement by arbitration", "", "Disputes involving criminal offences or family relations are non-arbitrable under domestic law.", "Whether a dispute's subject matter can legally be resolved by arbitration, typically limited to commercial, investment, or property-related disputes."],
+  ["Consolidation of Proceedings (np)", "Sự hợp nhất các thủ tục tố tụng trọng tài", "Joinder of claims; Merging arbitration cases", "", "The arbitration rules allow consolidation of proceedings arising from related commercial contracts.", "Combining multiple separate arbitrations involving related contracts or parties into a single proceeding to avoid conflicting awards."],
+  ["Emergency Arbitrator (np)", "Trọng tài viên khẩn cấp", "Urgent sole arbitrator", "", "An emergency arbitrator may be appointed before the main tribunal is formally constituted.", "A mechanism under modern institutional rules (VIAC, SIAC, ICC) allowing rapid appointment of an arbitrator within 24–48 hours to grant interim relief."]
+];
+
 (function upgradeExisting(){
   if(!db.groups.some(g=>g.id==="g2")){
     db.groups.push({id:"g2",name:"Nhóm 2",parts:["Part 4","Part 5","Part 6"]});
@@ -446,6 +457,24 @@ const group2Part6Extra = [
       id:"g2p6w"+i,
       group:"g2",
       part:"Part 6",
+      term:x[0],
+      meaning:x[1],
+      syn:x[2],
+      ant:x[3],
+      example:x[4],
+      definition:x[5],
+      rating:null
+    });
+  });
+
+  group3Part2Extra.forEach((x,i)=>{
+    if(existing.has(x[0].toLowerCase())) return;
+    existing.add(x[0].toLowerCase());
+
+    db.words.push({
+      id:"g3p2w"+i,
+      group:"g3",
+      part:"Part 2",
       term:x[0],
       meaning:x[1],
       syn:x[2],
