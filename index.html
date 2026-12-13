@@ -171,7 +171,7 @@ body[data-theme="dark"] .secondary{background:#2b3850;color:#e0e8f5} body[data-t
     <option value="30">30 câu</option>
   </select>
 </div>
- <div class="modebar"><button class="active" data-mode="match" onclick="chooseMode('match',this)">Word Match</button><button data-mode="guess" onclick="chooseMode('guess',this)">Guess the Word</button><button data-mode="fill" onclick="chooseMode('fill',this)">Fill in the Blank</button><button data-mode="legal" onclick="chooseMode('legal',this)">Legal Context</button><button data-mode="envi" onclick="chooseMode('envi',this)">English → Vietnamese</button>
+ <div class="modebar"><button class="active" data-mode="match" onclick="chooseMode('match',this)">Word Match</button><button data-mode="guess" onclick="chooseMode('guess',this)">Guess the Word</button><button data-mode="fill" onclick="chooseMode('fill',this)">Fill in the Blank</button><button data-mode="prep" onclick="chooseMode('prep',this)">Preposition Blank</button><button data-mode="legal" onclick="chooseMode('legal',this)">Legal Context</button><button data-mode="envi" onclick="chooseMode('envi',this)">English → Vietnamese</button>
 <button data-mode="vien" onclick="chooseMode('vien',this)">Vietnamese → English</button></div> 
  
  <div class="sub" id="gameModeDesc">Ghép thuật ngữ tiếng Anh với nghĩa tiếng Việt.</div>
@@ -458,6 +458,68 @@ const group4Part4Extra = [
   ["Force Majeure Exemption under UCP 600 (np)", "Miễn trách nhiệm do bất khả kháng trong UCP 600", "Bank closure due to Acts of God", "", "Under Article 36 UCP 600, banks assume no liability for consequences arising out of the interruption of business by Acts of God.", "Under Article 36 UCP 600, banks are not liable for business interruptions caused by Acts of God and will not honor documents if the LC expires during closure, unless otherwise stated."]
 ];
 
+const group5Words = [
+  // PART 1: Legal Modal Verbs, Conditionals & Structures
+  ["Part 1", "Shall (modal)", "Phải / Có nghĩa vụ bắt buộc (Nghĩa vụ hợp đồng)", "Must; Be obliged to", "May", "The seller shall deliver the goods in conformity with the contract.", "Legal modal verb expressing a mandatory contractual duty or obligation."],
+  ["Part 1", "Must (modal)", "Bắt buộc phải (Quy trình, thủ tục, thời hạn)", "Have to; Be required to", "May", "The buyer must give notice of non-conformity within a reasonable time.", "Legal modal verb indicating a mandatory procedural formality, condition, or deadline."],
+  ["Part 1", "May (modal)", "Có quyền / Có thể (Tùy nghi lựa chọn)", "Be entitled to; Have the right to", "Shall not; May not", "The aggrieved party may claim damages in addition to avoidance.", "Legal modal verb granting a right, option, or discretion rather than an obligation."],
+  ["Part 1", "Should (modal)", "Nên (Khuyến nghị / Cam kết mềm)", "Ought to", "", "Parties should draft force majeure clauses clearly to avoid disputes.", "Modal verb expressing a recommendation or soft commitment rather than a strict legal duty."],
+  ["Part 1", "Shall not / May not (modal)", "Không được / Bị cấm / Giới hạn trách nhiệm", "Be prohibited from; Must not", "May; Shall", "A mediator shall not impose a binding settlement on the parties.", "Negative legal modals indicating strict prohibition or a limitation of authority or liability."],
+  ["Part 1", "Only if (conj)", "Chỉ khi (Điều kiện bắt buộc)", "Solely when; Provided that", "", "The buyer may require substitute goods only if the breach is fundamental.", "Conditional phrase introducing a strict prerequisite that must be satisfied for a right or consequence to apply."],
+  ["Part 1", "Provided that (conj)", "Với điều kiện là / Miễn là", "On condition that; Subject to the proviso that", "", "An award may be enforced provided that it complies with the New York Convention.", "Formal legal conjunction introducing a binding condition or proviso."],
+  ["Part 1", "Unless / Except where (conj)", "Trừ trường hợp / Trừ khi", "Save where; Apart from cases where", "", "The CISG applies automatically unless the parties have expressly excluded it.", "Limiting conjunction introducing an exception to a general legal rule."],
+  ["Part 1", "It is undisputed that... (structure)", "Không ai tranh cãi rằng / Điều hiển nhiên là...", "It is uncontested that; Clearly", "", "It is undisputed that Vietnam is a Contracting State to the CISG.", "Formal dummy-'it' legal structure used to state an established or agreed legal premise."],
+  ["Part 1", "It remains uncertain whether... (structure)", "Việc ... hay không vẫn chưa chắc chắn", "It is unclear whether", "", "It remains uncertain whether wild currency devaluation qualifies as an impediment.", "Formal dummy-'it' noun-clause structure expressing unresolved legal ambiguity."],
+  ["Part 1", "The tribunal must determine whether... (structure)", "Hội đồng trọng tài phải xác định liệu ... hay không", "The court must decide whether", "", "The tribunal must determine whether the lack of conformity amounts to a fundamental breach.", "Standard legal framing using a noun clause to state the core legal issue to be adjudicated."],
+
+  // PART 2: Prepositions I — Language Focus & Preposition Matching
+  ["Part 2", "In conformity with (prep phrase)", "Phù hợp với, tuân thủ theo", "Compliant with; In accordance with", "Contrary to; Non-conforming to", "The microchips supplied must be in conformity with the technical specifications.", "Prepositional phrase meaning goods or performance comply with contract requirements.", "with", "The microchips supplied must be in conformity ______ the technical specifications."],
+  ["Part 2", "Derogate from (v + prep)", "Làm chệch đi / Không áp dụng quy định", "Deviate from; Depart from", "Comply with; Adhere to", "The parties may derogate from any provisions of the Convention.", "Verb + preposition meaning to exclude or modify the application of a statutory rule.", "from", "The parties may derogate ______ any provisions of the Convention."],
+  ["Part 2", "Subject to (adj + prep)", "Tùy thuộc vào / Chịu sự điều chỉnh của", "Conditional upon; Governed by", "Independent of", "The agreement is final, subject to approval from the regulatory authorities.", "Phrase meaning validity or effect depends on a condition or governing rule.", "to", "The agreement is final, subject ______ approval from the regulatory authorities."],
+  ["Part 2", "Exemption from (n + prep)", "Miễn trừ khỏi (nghĩa vụ / trách nhiệm)", "Release from; Immunity from", "Liability for", "Article 79 provides an exemption from liability for damages.", "Noun + preposition referring to relief from legal liability when legal conditions are met.", "from", "Article 79 provides an exemption ______ liability for damages."],
+  ["Part 2", "Recourse to (n + prep)", "Viện dẫn / Tìm đến (phương thức giải quyết)", "Resort to; Turning to", "", "The contract states that the parties' first recourse to a dispute is arbitration.", "Noun + preposition meaning turning to a legal remedy or dispute settlement mechanism.", "to", "The contract states that the parties' first recourse ______ a dispute is arbitration."],
+  ["Part 2", "Irrespective of (prep phrase)", "Bất kể / Không phân biệt", "Regardless of", "Depending on", "The CISG applies irrespective of the legal tradition of the Contracting States.", "Prepositional phrase meaning without regard to a stated factor.", "of", "The CISG applies irrespective ______ the legal tradition of the Contracting States."],
+  ["Part 2", "By virtue of (prep phrase)", "Bởi vì / Theo thẩm quyền của", "Pursuant to; By reason of", "", "The director has authority by virtue of the power granted by the board.", "Formal phrase meaning by the authority or legal force of something.", "of", "The director has authority by virtue ______ the power granted by the board."],
+  ["Part 2", "Vulnerable to (adj + prep)", "Dễ bị tổn thương / Phải chịu (thiệt hại)", "Exposed to; Susceptible to", "Immune to; Protected from", "Without insurance, a business is highly vulnerable to financial losses.", "Adjective + preposition indicating exposure to commercial or legal risk.", "to", "Without insurance, a business is highly vulnerable ______ financial losses."],
+  ["Part 2", "Derive benefit from (vp + prep)", "Thu được lợi ích từ", "Gain advantage from; Benefit from", "", "Exporters can derive significant benefit from the new trade agreement.", "Collocation meaning to obtain commercial or legal advantages from an arrangement.", "from", "Exporters can derive significant benefit ______ the new trade agreement.", "Exporters can ________ the new trade agreement."],
+  ["Part 2", "Retention of title (in / over) (np)", "Bảo lưu quyền sở hữu (đối với tài sản)", "Reservation of title", "", "Under a retention of title clause, the seller retains property in the goods.", "Clause reserving ownership in the seller until payment is completed.", "in", "Under a retention of title clause, the seller retains property ______ the goods."],
+  ["Part 2", "Contribute to (v + prep)", "Đóng góp vào / Dẫn đến", "Lead to; Assist in", "", "Careful drafting contributes significantly to avoiding future disputes.", "Verb + preposition meaning to help bring about a legal or commercial outcome.", "to", "Careful drafting contributes significantly ______ avoiding future disputes.", "Careful drafting ________ avoiding future disputes."],
+
+  // PART 3: Prepositions II — CISG & Contract Drafting
+  ["Part 3", "Pursuant to (prep phrase)", "Căn cứ theo / Theo quy định của", "In accordance with; Under", "", "Pursuant to Article 79, the seller is exempted from liability.", "Formal expression citing the legal provision or contract clause governing an action.", "to", "Pursuant ______ Article 79, the seller is exempted from liability."],
+  ["Part 3", "In accordance with (prep phrase)", "Phù hợp với / Đúng theo quy định", "In conformity with; Pursuant to", "In breach of", "The contract shall be construed in accordance with the provisions of CISG.", "Standard drafting phrase requiring interpretation or action to follow stated rules.", "with", "The contract shall be construed in accordance ______ the provisions of CISG."],
+  ["Part 3", "Arising out of / Arising from (participle + prep)", "Phát sinh từ (hợp đồng / vi phạm)", "Stemming from; Resulting from", "", "Any dispute arising out of this contract shall be referred to arbitration.", "Standard dispute-clause wording covering claims originating from a contract.", "out of", "Any dispute arising ______ this contract shall be referred to arbitration."],
+  ["Part 3", "To the extent that (conj/prep phrase)", "Trong phạm vi mà", "Insofar as; Up to the point that", "", "The seller is not liable to the extent that delay is caused by force majeure.", "Limiting phrase defining the exact scope within which a rule or exemption applies.", "that", "The seller is not liable to the extent ______ delay is caused by force majeure."],
+  ["Part 3", "Without prior written consent of (prep phrase)", "Nếu không có sự đồng ý trước bằng văn bản của", "Absent advance written approval of", "", "Neither party shall assign rights without the prior written consent of the other.", "Contractual restriction prohibiting assignment or change without written permission.", "of", "Neither party shall assign rights without the prior written consent ______ the other.", "Neither party shall assign rights ________ the other."],
+  ["Part 3", "Without prejudice to (prep phrase)", "Không làm phương hại / ảnh hưởng đến", "Without affecting; Preserving", "", "The contract may be terminated without prejudice to any accrued rights.", "Legal phrase preserving existing rights or remedies when exercising another right.", "to", "The contract may be terminated without prejudice ______ any accrued rights."],
+  ["Part 3", "In the event of / In case of (prep phrase)", "Trong trường hợp", "If; Upon the occurrence of", "", "In the event of non-payment, the seller may suspend further deliveries.", "Conditional prepositional phrase introducing a contingency such as breach or default.", "of", "In the event ______ non-payment, the seller may suspend further deliveries."],
+  ["Part 3", "On behalf of (prep phrase)", "Thay mặt / Đại diện cho", "Representing; As agent for", "", "The issuing bank issues the credit on behalf of the buyer.", "Phrase indicating that one party acts as representative or agent for another.", "of", "The issuing bank issues the credit on behalf ______ the buyer."],
+
+  // PART 4: Prepositions III — Performance, Breach & Damages
+  ["Part 4", "In conjunction with (prep phrase)", "Đồng thời với / Cùng với", "Together with; Alongside", "", "A request for repair must be made in conjunction with the notice.", "Phrase meaning one procedural notice or action must accompany another.", "with", "A request for repair must be made in conjunction ______ the notice."],
+  ["Part 4", "In reliance on (prep phrase)", "Dựa trên sự tin tưởng vào", "Relying upon; Based on", "", "Reliance damages cover expenses incurred in reliance on the promises.", "Phrase referring to actions or expenses undertaken because a party trusted a promise.", "on", "Reliance damages cover expenses incurred in reliance ______ the promises."],
+  ["Part 4", "Beyond (one's) reasonable control (prep phrase)", "Vượt quá khả năng kiểm soát hợp lý", "Outside one's sphere of control", "Within one's control", "The delay was caused by an event beyond the seller's reasonable control.", "Key force majeure / Article 79 CISG phrase describing external impediments.", "beyond", "The delay was caused by an event ______ the seller's reasonable control."],
+  ["Part 4", "Burden of proof (on / lies with) (np)", "Nghĩa vụ chứng minh (thuộc về)", "Onus of proof resting with", "", "The burden of proof lies with the party alleging non-conformity.", "Phrase specifying which party must prove disputed facts in legal proceedings.", "with", "The burden of proof lies ______ the party alleging non-conformity."],
+  ["Part 4", "Within one's sphere of risk (prep phrase)", "Thuộc phạm vi rủi ro của", "Within one's scope of responsibility", "Beyond one's sphere of risk", "Suppliers are generally considered to be within the seller's sphere of risk.", "Phrase identifying risks a party is legally deemed to bear.", "within", "Suppliers are generally considered to be ______ the seller's sphere of risk."],
+  ["Part 4", "Within a reasonable time (prep phrase)", "Trong một thời hạn hợp lý", "Seasonably; Without unreasonable delay", "After undue delay", "Notice of non-conformity must be given within a reasonable time.", "Standard CISG time requirement evaluated according to commercial circumstances.", "within", "Notice of non-conformity must be given ______ a reasonable time."],
+  ["Part 4", "Without undue delay (prep phrase)", "Không được chậm trễ bất hợp lý", "Promptly; Immediately", "With unreasonable delay", "The seller must object to non-material alterations without undue delay.", "Urgent notice standard in CISG Articles 19(2) and 21.", "without", "The seller must object to non-material alterations ______ undue delay."],
+
+  // PART 5: Prepositions IV — Incoterms 2020 & UCP 600
+  ["Part 5", "On their face (prep phrase)", "Trên bề mặt chứng từ (Hình thức bên ngoài)", "On the face of the documents", "", "Banks must examine presented documents on their face.", "UCP 600 principle that banks verify apparent compliance from documents alone.", "on", "Banks must examine presented documents ______ their face."],
+  ["Part 5", "In favor of / In favour of (prep phrase)", "Có lợi cho / Đứng tên người thụ hưởng", "Payable to; For the benefit of", "", "The LC must be issued in favor of the seller as the beneficiary.", "Banking phrase designating the beneficiary of a credit or insurance policy.", "of", "The LC must be issued in favor ______ the seller as the beneficiary."],
+  ["Part 5", "At sight vs. On a specified date (prep phrase)", "Trả ngay khi xuất trình / Trả vào ngày ấn định", "Upon presentation vs. At maturity", "", "Drafts require payment either at sight or on a specified future date.", "Payment timing terms in documentary collections and letters of credit.", "at", "Drafts require payment either ______ sight or on a specified future date."],
+  ["Part 5", "On board (prep phrase)", "Đã bốc hàng lên tàu", "Loaded onto the vessel", "", "A clean on board bill of lading confirms goods are loaded on the vessel.", "Shipping notation proving cargo has actually been placed onto the carrying ship.", "on", "A clean ______ board bill of lading confirms goods are loaded on the vessel."],
+  ["Part 5", "At the point / place of delivery (prep phrase)", "Tại điểm / địa điểm giao hàng", "At the handover point", "", "Risk transfers to the buyer at the point of delivery to the carrier.", "Incoterms phrase pinpointing where risk passes from seller to buyer.", "at", "Risk transfers to the buyer ______ the point of delivery to the carrier."],
+  ["Part 5", "In transit (prep phrase)", "Trong quá trình quá cảnh / vận chuyển", "During carriage; En route", "", "The buyer handles any customs procedures in transit countries.", "Phrase describing goods while being transported across borders to the destination.", "in", "The buyer handles any customs procedures ______ transit countries."],
+
+  // PART 6: Prepositions V — Litigation & Arbitration
+  ["Part 6", "Binding on / Binding upon (adj + prep)", "Có giá trị ràng buộc đối với", "Enforceable against; Obligatory upon", "Non-binding on", "The arbitral award is final and binding upon both parties.", "Phrase stating that a decision or contract legally obligates the parties.", "upon", "The arbitral award is final and binding ______ both parties."],
+  ["Part 6", "In confidence (prep phrase)", "Được tiến hành bảo mật / Kín", "Confidentially; Privately", "In public", "Mediation sessions are strictly conducted in confidence.", "Phrase indicating proceedings are private and protected from public disclosure.", "in", "Mediation sessions are strictly conducted ______ confidence."],
+  ["Part 6", "Subject to appeal (adj + prep)", "Chịu sự kháng cáo / Bị kháng cáo", "Appealable", "Final; Not subject to appeal", "Arbitral awards are generally not subject to appeal on the merits.", "Phrase describing whether a decision can be challenged before a higher court.", "to", "Arbitral awards are generally not subject ______ appeal on the merits."],
+  ["Part 6", "Set aside (vp)", "Hủy bỏ (phán quyết trọng tài)", "Annul; Vacate", "Enforce; Confirm", "A competent court at the arbitral seat may set aside the award.", "Phrasal verb for judicial annulment of an arbitral award at the seat.", "aside", "A competent court at the arbitral seat may set ______ the award."],
+  ["Part 6", "Ex officio (prep phrase)", "Theo thẩm quyền đương nhiên (Tòa án tự xét)", "Sua sponte; Of its own motion", "", "Public policy violations constitute ex officio grounds for refusal.", "Latin phrase meaning a court acts on its own initiative without a party's request.", "ex", "Public policy violations constitute ______ officio grounds for refusal."]
+];
+
 (function upgradeExisting(){
   if(!db.groups.some(g=>g.id==="g2")){
     db.groups.push({id:"g2",name:"Nhóm 2",parts:["Part 4","Part 5","Part 6"]});
@@ -477,7 +539,14 @@ const group4Part4Extra = [
   });
   const g4Id=g4.id;
 
+  let g5=db.groups.find(g=>g.id==="g5"||g.name.trim().toLowerCase().startsWith("nhóm 5"));
+  if(!g5){
+    g5={id:"g5",name:"Nhóm 5 · Modals & Prepositions",parts:["Part 1","Part 2","Part 3","Part 4","Part 5","Part 6"]};
+    db.groups.push(g5);
+  }
+  const g5Id=g5.id;
   const existing=new Set(db.words.map(w=>w.term.toLowerCase()));
+  const existingInG5=new Set(db.words.filter(w=>w.group===g5Id).map(w=>w.term.toLowerCase()));
 
   group1Part1Extra.forEach((x,i)=>{
     if(existing.has(x[0].toLowerCase())) return;
@@ -727,6 +796,27 @@ const group4Part4Extra = [
       ant:x[3],
       example:x[4],
       definition:x[5],
+      rating:null
+    });
+  });
+
+  group5Words.forEach((x,i)=>{
+    if(existingInG5.has(x[1].toLowerCase())) return;
+    existingInG5.add(x[1].toLowerCase());
+
+    db.words.push({
+      id:"g5w"+i,
+      group:g5Id,
+      part:x[0],
+      term:x[1],
+      meaning:x[2],
+      syn:x[3],
+      ant:x[4],
+      example:x[5],
+      definition:x[6],
+      prep:x[7]||"",
+      prepPrompt:x[8]||"",
+      fullPrompt:x[9]||"",
       rating:null
     });
   });
@@ -1019,7 +1109,8 @@ function resetRatings(){if(!confirm("Xóa trạng thái đã thuộc/chưa thu�
 const descriptions={
   match:"Ghép thuật ngữ tiếng Anh với nghĩa tiếng Việt.",
   guess:"Đọc định nghĩa tiếng Anh và chọn thuật ngữ phù hợp.",
-  fill:"Điền thuật ngữ còn thiếu vào câu tiếng Anh.",
+  fill:"Điền trọn cụm thuật ngữ còn thiếu vào câu tiếng Anh.",
+  prep:"Điền đúng giới từ pháp lý vào chỗ trống (tự dùng Nhóm 5 nếu phạm vi hiện tại chưa có thẻ giới từ).",
   legal:"Đọc tình huống pháp lý ngắn và chọn thuật ngữ chính xác.",
   envi:"Dịch thuật ngữ tiếng Anh sang tiếng Việt.",
   vien:"Dịch nghĩa tiếng Việt sang thuật ngữ tiếng Anh."
@@ -1034,9 +1125,48 @@ function pickSmartWords(pool,count){
   return [...hard,...unseen,...known].slice(0,count);
 }
 
+function hideFullPhraseInExample(w){
+  if(w.fullPrompt) return w.fullPrompt;
+  const ex=w.example||"The parties must consider the ________.";
+  const raw=w.term
+    .replace(/\([^)]*one's[^)]*\)/gi,"ONE_S")
+    .replace(/\([^)]*\)/g," ")
+    .replace(/\.\.\./g," ")
+    .trim();
+  const candidates=raw.split("/").map(s=>s.trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
+
+  for(const cand of candidates){
+    const words=cand.split(/\s+/).filter(Boolean);
+    if(!words.length) continue;
+    const parts=words.map((tok,idx)=>{
+      if(tok==="ONE_S"||/^one's$/i.test(tok)){
+        return "(?:the\\s+\\w+(?:'s)?|\\w+(?:'s)?|one's|their|its|his|her)";
+      }
+      const escTok=tok.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      return idx===0 ? escTok+"(?:s|es|ed|ing)?" : escTok;
+    });
+    const re=new RegExp("\\b"+parts.join("\\s+")+"\\b","i");
+    if(re.test(ex)) return ex.replace(re,"________");
+  }
+
+  for(const cand of candidates){
+    const words=cand.replace(/ONE_S/g,"").trim().split(/\s+/).filter(t=>t.length>=4);
+    for(const tok of words.sort((a,b)=>b.length-a.length)){
+      const re=new RegExp("\\b"+tok.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?:s|es|ed|ing)?\\b","i");
+      if(re.test(ex)) return ex.replace(re,"________");
+    }
+  }
+
+  return ex+" (Which term is being tested?)";
+}
+
 function startGame(customWords=null){
-  const pool=groupWords();
-  const distractorPool=pool.length>=4?pool:db.words;
+  let pool=groupWords();
+  if(mode==="prep"){
+    const prepPool=pool.filter(w=>w.prep);
+    pool=prepPool.length?prepPool:db.words.filter(w=>w.prep);
+  }
+  const distractorPool=pool.length>=4?pool:(mode==="prep"?db.words.filter(w=>w.prep):db.words);
   const requested=Number(document.getElementById("questionCount").value);
   const words=customWords?shuffle(customWords):pickSmartWords(pool,Math.min(requested,pool.length));
 
@@ -1052,7 +1182,7 @@ function startGame(customWords=null){
 }
 
 function makeQuestion(w,pool){
-  let distractors=shuffle(pool.filter(x=>x.id!==w.id)).slice(0,3);
+  let distractors=shuffle(pool.filter(x=>x.id!==w.id&&x.term.toLowerCase()!==w.term.toLowerCase())).slice(0,3);
   let options=shuffle([w,...distractors]);
   let answer=options.findIndex(x=>x.id===w.id);
 
@@ -1099,21 +1229,23 @@ function makeQuestion(w,pool){
     };
   }
 
-  if(mode==="fill"){
-    let cleanFirst=w.term.replace(/\([^)]*\)/g,"").trim().split(/[\s/]+/)[0];
-    let prompt=(w.example||"The parties must consider the ______.")
-      .replace(
-        new RegExp(cleanFirst.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),"i"),
-        "________"
-      );
-
-    if(prompt===w.example&&w.example){
-      prompt=w.example+" (Which term is being tested?)";
-    }
-
+  if(mode==="prep"){
+    const allPreps=[...new Set(db.words.filter(x=>x.prep&&x.prep!==w.prep).map(x=>x.prep))];
+    const prepDistractors=shuffle(allPreps).slice(0,3);
+    const prepOptions=shuffle([w.prep,...prepDistractors]);
     return {
       word:w,
-      prompt,
+      prompt:w.prepPrompt||hideFullPhraseInExample(w),
+      options:prepOptions,
+      answer:prepOptions.indexOf(w.prep),
+      explain:w.term+" — "+w.meaning
+    };
+  }
+
+  if(mode==="fill"){
+    return {
+      word:w,
+      prompt:hideFullPhraseInExample(w),
       options:options.map(x=>x.term),
       answer,
       explain:w.term+" — "+w.meaning
