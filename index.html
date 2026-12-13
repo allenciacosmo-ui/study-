@@ -17,6 +17,23 @@ header{display:flex;justify-content:space-between;align-items:center;gap:18px;ma
 .study-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px}.flashcard{min-height:320px;border:1px solid #dce4f3;border-radius:20px;background:linear-gradient(145deg,#fbfcff,#f1f5ff);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;cursor:pointer;position:relative}.flashcard .hint{position:absolute;top:17px;right:18px;color:#8190aa;font-size:11px}.flashcard .term{font-size:clamp(23px,4vw,34px);font-weight:800;max-width:650px;line-height:1.25}.flashcard .meaning{font-size:23px;font-weight:750;color:var(--blue);margin-bottom:12px}.flashcard .detail{max-width:600px;color:#526078;margin:6px 0}.flashcard .example{font-style:italic;color:#4d5c72;margin-top:13px}.sidebox{background:#f7f9fc;border:1px solid var(--line);border-radius:15px;padding:15px}.sidebox h4{margin:0 0 8px}.sidebox p{font-size:13px;color:var(--muted);margin:6px 0}.progress{height:7px;background:#e9edf4;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--blue);width:0}.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}.controls .left,.controls .right{display:flex;gap:8px;flex-wrap:wrap}
 .quiz-question{font-size:20px;font-weight:750;line-height:1.4;background:#f6f8fc;border:1px solid var(--line);padding:22px;border-radius:15px;margin:15px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:left;min-height:54px;font-weight:550}.answer:hover{border-color:#9bb5f4;background:#f8faff}.answer.correct{border-color:#75c5a3;background:#edfaf4;color:#116b49}.answer.wrong{border-color:#e4a0a0;background:#fff1f1;color:#a83333}.feedback{padding:13px 15px;background:#f4f7fb;border-radius:12px;margin-top:13px}.feedback.good{background:#edfaf4;color:#116b49}.feedback.bad{background:#fff1f1;color:#a83333}
 input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink)}label{font-size:13px;font-weight:700;display:block;margin:12px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted{color:var(--muted)}.hidden{display:none!important}.list{display:grid;gap:8px;margin-top:12px}.wordrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.wordrow b{font-size:14px}.wordrow small{display:block;color:var(--muted)}.pill{font-size:11px;border-radius:30px;background:#eef2f8;padding:4px 8px;color:#64718a;white-space:nowrap}.notice{font-size:12px;color:var(--muted);margin-top:12px}
+.streak-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 15px;margin-bottom:16px}
+.streak-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.streak-badge{font-weight:800;color:var(--blue);font-size:14px}
+.analytics-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px}
+.stat-card{background:#f7f9fc;border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat-card h4{margin:0 0 10px;font-size:15px}
+.bar-row{margin-bottom:12px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px}
+.bar-track{height:9px;background:#e5ebf4;border-radius:99px;overflow:hidden;display:flex}
+.bar-known{background:var(--green);height:100%}
+.bar-hard{background:var(--red);height:100%}
+.bar-unseen{background:#cbd5e1;height:100%}
+.weak-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-top:8px}
+.weak-item small{display:block;color:var(--muted);font-size:12px}
+body[data-theme="dark"] .streak-bar,body[data-theme="dark"] .stat-card,body[data-theme="dark"] .weak-item{background:#202c40;border-color:var(--line)}
+body[data-theme="dark"] .bar-track{background:#32415c}
+@media(max-width:760px){.analytics-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.wrap{padding:18px 13px 40px}header{align-items:flex-start;flex-direction:column}.hero{align-items:flex-start;flex-direction:column}.groups{grid-template-columns:1fr}.study-layout{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.panel{padding:16px}.flashcard{min-height:280px}.formgrid{grid-template-columns:1fr}}
 
 body[data-theme="dark"]{--bg:#101521;--panel:#192233;--ink:#edf2fb;--muted:#9ba9bf;--line:#2b3850;--blue:#82a7ff;--blue2:#25375b;--green:#58c99a;--red:#f08b8b;--shadow:0 12px 35px rgba(0,0,0,.22)}
@@ -39,14 +56,54 @@ body[data-theme="dark"] .secondary{background:#2b3850;color:#e0e8f5} body[data-t
  <div class="brand"><div class="logo">L</div><div><div class="eyebrow">Vocabulary learning workspace</div><h1>Legal English Studio</h1><p>CISG vocabulary · Flashcards & games</p></div></div>
  <nav class="tabs"><button class="tab active" id="tabStudy" onclick="setView('study')">▣ Học flashcard</button><button class="tab" id="tabGame" onclick="setView('game')">♟ Chơi game</button><button class="tab" id="tabManage" onclick="setView('manage')">＋ Quản lý từ</button></nav><button class="secondary" id="themeToggle" onclick="toggleTheme()" title="Đổi giao diện">☾ Tối</button>
 </header>
+<div class="streak-bar" id="streakBar">
+  <div class="streak-main">
+    <span class="streak-badge" id="streakText">🔥 Chuỗi: 0 ngày</span>
+    <span class="sub" id="streakRecord">Kỷ lục: 0 ngày</span>
+    <span class="pill" id="streakStatus">Chưa điểm danh hôm nay</span>
+  </div>
+  <div class="sub" id="partGoalText">Học hết 1 Part flashcard để giữ chuỗi hôm nay</div>
+</div>
 <section class="hero"><div><h2>Học theo nhóm, ôn theo cách của bạn.</h2><p>Chọn từng Part, ôn cả nhóm hoặc toàn bộ từ đã thêm. Dữ liệu được lưu trên trình duyệt của thiết bị này.</p></div><div class="stats"><div class="stat"><b id="totalStat">30</b><span>Tổng từ</span></div><div class="stat"><b id="groupStat">1</b><span>Nhóm đã tạo</span></div><div class="stat"><b id="knownStat">0</b><span>Đã biết</span></div></div></section>
-<section class="groups" id="groupCards"></section><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-5px 0 15px"><label for="partFilter" style="margin:0">Ôn theo Part:</label><select id="partFilter" style="max-width:260px" onchange="selectPart(this.value)"><option value="all">Tất cả Part trong phạm vi</option></select></div>
+<section class="groups" id="groupCards"></section>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:-5px 0 15px">
+  <div style="display:flex;gap:8px;align-items:center">
+    <label for="partFilter" style="margin:0;white-space:nowrap">Ôn theo Part:</label>
+    <select id="partFilter" style="max-width:230px" onchange="selectPart(this.value)">
+      <option value="all">Tất cả Part trong phạm vi</option>
+    </select>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <label for="statusFilter" style="margin:0;white-space:nowrap">Mức độ:</label>
+    <select id="statusFilter" style="max-width:230px" onchange="selectStatus(this.value)">
+      <option value="all">Tất cả từ</option>
+      <option value="unlearned">Chưa thuộc & chưa học</option>
+      <option value="hard">Chỉ từ đánh dấu chưa thuộc (×)</option>
+      <option value="known">Chỉ từ đã thuộc (✓)</option>
+    </select>
+  </div>
+</div>
 <section id="studyView" class="panel">
  <div class="panel-head"><div><h3>Chế độ học · Flashcards</h3><div class="sub" id="studySubtitle">Ôn từ vựng theo nhóm đã chọn</div></div><span class="pill" id="studyCounter">1 / 30</span></div>
  <div class="study-layout"><div>
   <div class="flashcard" id="flashcard" onclick="flipCard()" tabindex="0" role="button" aria-label="Lật thẻ"><span class="hint">NHẤN ĐỂ LẬT ↻</span><div class="term" id="frontTerm"></div><div class="hidden" id="backContent"><div class="meaning" id="backMeaning"></div><div class="detail" id="synonyms"></div><div class="detail" id="antonyms"></div><div class="example" id="example"></div></div><div class="sub" id="tapHint">Nhấn vào thẻ để xem nghĩa, đồng/trái nghĩa và ví dụ</div></div>
   <div class="controls"><div class="left"><button class="secondary" onclick="prevCard()">← Trước</button><button class="secondary" onclick="nextCard()">Tiếp →</button></div><div class="right"><button class="danger" onclick="rateCard(false)">× Chưa thuộc</button><button onclick="rateCard(true)">✓ Đã thuộc</button></div></div>
  </div><aside class="sidebox"><h4>Tiến độ ôn tập</h4><div class="progress"><span id="studyProgress"></span></div><p id="progressText">0 / 30 từ đã đánh dấu đã thuộc</p><p>Thẻ được xáo trộn theo nhóm đang chọn. Bạn có thể lật thẻ, đánh dấu mức độ nhớ và quay lại bất cứ lúc nào.</p><button class="secondary" style="width:100%;margin-top:8px" onclick="shuffleCards()">Xáo trộn thẻ</button><button class="ghost" style="width:100%;margin-top:8px" onclick="resetRatings()">Xóa tiến độ nhóm này</button></aside></div>
+  <div class="analytics-grid" id="analyticsSection">
+    <div class="stat-card">
+      <h4>Thống kê tiến độ theo Nhóm & Part</h4>
+      <div class="sub" style="margin-bottom:12px">Xanh: Đã thuộc · Đỏ: Chưa thuộc · Xám: Chưa học (đồng bộ theo bộ lọc hiện tại)</div>
+      <div id="breakdownStats"></div>
+    </div>
+    <div class="stat-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h4 style="margin:0">Top từ hay sai nhất</h4>
+        <button class="secondary" style="padding:6px 11px;font-size:12px" onclick="practiceWeakestWords()">Ôn nhanh từ hay sai</button>
+      </div>
+      <div class="sub">Xếp hạng theo số lần trả lời sai trong game (tối đa 8 từ)</div>
+      <div id="weakestList"></div>
+    </div>
+  </div>
 </section>
 <section id="gameView" class="panel hidden">
  <div class="panel-head">
@@ -241,8 +298,19 @@ function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"
   save();
 })();
 
-let selectedGroup="g1",selectedPart="all",view="study",deck=[],cardIndex=0,flipped=false,mode="match",gameQuestions=[],gameIndex=0,gameScore=0,gameAnswered=false,gameDone=false;
-function groupWords(){return db.words.filter(w=>selectedGroup==="all"||w.group===selectedGroup).filter(w=>selectedPart==="all"||w.part===selectedPart)}
+let selectedGroup="g1",selectedPart="all",selectedStatus="all",view="study",deck=[],cardIndex=0,flipped=false,mode="match",gameQuestions=[],gameIndex=0,gameScore=0,gameAnswered=false,gameDone=false,wrongWords=[];
+function groupWords(){
+  return db.words
+    .filter(w=>selectedGroup==="all"||w.group===selectedGroup)
+    .filter(w=>selectedPart==="all"||w.part===selectedPart)
+    .filter(w=>{
+      if(selectedStatus==="unlearned") return w.rating!==true;
+      if(selectedStatus==="hard") return w.rating===false;
+      if(selectedStatus==="known") return w.rating===true;
+      return true;
+    });
+}
+function selectStatus(s){selectedStatus=s;if(view==="study")buildDeck();if(view==="game")startGame();if(view==="manage")renderManage();}
 function setView(v){view=v;["study","game","manage"].forEach(x=>{document.getElementById(x+"View").classList.toggle("hidden",x!==v);document.getElementById("tab"+x[0].toUpperCase()+x.slice(1)).classList.toggle("active",x===v)});if(v==="study")renderCard();if(v==="game")startGame();if(v==="manage")renderManage();}
 function renderGroups(){let el=document.getElementById("groupCards");let html=`<button class="group ${selectedGroup==="all"?"selected":""}" onclick="selectGroup('all','all')"><h3>Toàn bộ từ vựng</h3><p>Tất cả nhóm và Part đã tạo</p><div class="count">${db.words.length} từ</div></button>`;db.groups.forEach(g=>{let n=db.words.filter(w=>w.group===g.id).length;html+=`<button class="group ${selectedGroup===g.id?"selected":""}" onclick="selectGroup('${g.id}','all')"><h3>${esc(g.name)}</h3><p>${esc(g.parts.join(" · "))}</p><div class="count">${n} từ</div></button>`});el.innerHTML=html;document.getElementById("totalStat").textContent=db.words.length;document.getElementById("groupStat").textContent=db.groups.length;document.getElementById("knownStat").textContent=db.words.filter(w=>w.rating===true).length;
 let pf=document.getElementById("partFilter");if(pf){let parts=selectedGroup==="all"?[...new Set(db.groups.flatMap(g=>g.parts))]:(db.groups.find(g=>g.id===selectedGroup)?.parts||[]);pf.innerHTML='<option value="all">Tất cả Part trong phạm vi</option>'+parts.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");pf.value=selectedPart;}
@@ -255,7 +323,168 @@ function buildDeckSafe(){deck=[];cardIndex=0;document.getElementById("frontTerm"
 function flipCard(){flipped=!flipped;renderCard()}
 function nextCard(){if(!deck.length)return;cardIndex=(cardIndex+1)%deck.length;flipped=false;renderCard()}
 function prevCard(){if(!deck.length)return;cardIndex=(cardIndex-1+deck.length)%deck.length;flipped=false;renderCard()}
-function rateCard(v){if(!deck.length)return;let w=deck[cardIndex];let ref=db.words.find(x=>x.id===w.id);ref.rating=v;save();renderGroups();nextCard()}
+function todayKey(){
+  const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function getStreakData(){
+  if(!db.streak){
+    db.streak={current:0,best:0,lastDate:null,completedPartsToday:[]};
+  }
+  const today=todayKey();
+  if(db.streak.lastDate!==today){
+    db.streak.completedPartsToday=[];
+    if(db.streak.lastDate){
+      const prev=new Date(db.streak.lastDate+"T00:00:00");
+      const curr=new Date(today+"T00:00:00");
+      const diffDays=Math.round((curr-prev)/86400000);
+      if(diffDays>1) db.streak.current=0;
+    }
+  }
+  return db.streak;
+}
+
+function checkPartStreakCompletion(word){
+  if(!word || !word.part) return;
+  const partPool=db.words.filter(w=>w.group===word.group && w.part===word.part);
+  if(!partPool.length) return;
+  const allReviewed=partPool.every(w=>w.rating!==null && w.rating!==undefined);
+  if(!allReviewed) return;
+
+  const st=getStreakData();
+  const today=todayKey();
+  const key=word.group+"::"+word.part;
+  if(!st.completedPartsToday.includes(key)){
+    st.completedPartsToday.push(key);
+  }
+  if(st.lastDate!==today){
+    st.current=(st.lastDate ? st.current : 0)+1;
+    st.lastDate=today;
+    if(st.current>st.best) st.best=st.current;
+  }
+}
+
+function renderStreakAndStats(){
+  const st=getStreakData();
+  const today=todayKey();
+  const doneToday=st.lastDate===today;
+
+  const streakEl=document.getElementById("streakText");
+  const recEl=document.getElementById("streakRecord");
+  const statusEl=document.getElementById("streakStatus");
+  const goalEl=document.getElementById("partGoalText");
+  if(streakEl) streakEl.textContent=`🔥 Chuỗi: ${st.current} ngày`;
+  if(recEl) recEl.textContent=`Kỷ lục: ${st.best} ngày`;
+  if(statusEl){
+    statusEl.textContent=doneToday?"Đã giữ chuỗi hôm nay ✓":"Chưa điểm danh hôm nay";
+    statusEl.style.background=doneToday?"#edfaf4":"#eef2f8";
+    statusEl.style.color=doneToday?"#116b49":"#64718a";
+  }
+
+  // Tính số từ còn lại cần đánh giá trong Part hiện tại
+  const curWord=deck[cardIndex];
+  if(goalEl){
+    if(doneToday){
+      goalEl.textContent=`Đã hoàn thành ${st.completedPartsToday.length} Part hôm nay.`;
+    }else if(curWord){
+      const partPool=db.words.filter(w=>w.group===curWord.group && w.part===curWord.part);
+      const remain=partPool.filter(w=>w.rating===null || w.rating===undefined).length;
+      const gName=db.groups.find(g=>g.id===curWord.group)?.name||"";
+      goalEl.textContent=remain===0
+        ? `Đã đủ 1 Part (${gName} · ${curWord.part}) — chuỗi đã cập nhật!`
+        : `Còn ${remain} từ ở ${gName} · ${curWord.part} để giữ chuỗi hôm nay`;
+    }else{
+      goalEl.textContent="Học hết 1 Part flashcard để giữ chuỗi hôm nay";
+    }
+  }
+
+  // Thống kê theo Nhóm & Part (khớp bộ lọc hiện tại)
+  const box=document.getElementById("breakdownStats");
+  if(box){
+    const groupsToShow=selectedGroup==="all"?db.groups:db.groups.filter(g=>g.id===selectedGroup);
+    const rows=[];
+    groupsToShow.forEach(g=>{
+      const partsToShow=selectedPart==="all"?g.parts:g.parts.filter(p=>p===selectedPart);
+      partsToShow.forEach(p=>{
+        const items=db.words.filter(w=>w.group===g.id && w.part===p).filter(w=>{
+          if(selectedStatus==="unlearned") return w.rating!==true;
+          if(selectedStatus==="hard") return w.rating===false;
+          if(selectedStatus==="known") return w.rating===true;
+          return true;
+        });
+        if(!items.length) return;
+        const known=items.filter(w=>w.rating===true).length;
+        const hard=items.filter(w=>w.rating===false).length;
+        const unseen=items.length-known-hard;
+        const pctKnown=Math.round(known/items.length*100);
+        const pctHard=Math.round(hard/items.length*100);
+        const pctUnseen=Math.max(0,100-pctKnown-pctHard);
+        rows.push(`
+          <div class="bar-row">
+            <div class="bar-head">
+              <b>${esc(g.name)} · ${esc(p)}</b>
+              <span>${known}/${items.length} thuộc (${pctKnown}%) · ${hard} chưa thuộc</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-known" style="width:${pctKnown}%"></div>
+              <div class="bar-hard" style="width:${pctHard}%"></div>
+              <div class="bar-unseen" style="width:${pctUnseen}%"></div>
+            </div>
+          </div>
+        `);
+      });
+    });
+    box.innerHTML=rows.length?rows.join(""):'<p class="muted">Không có dữ liệu phù hợp với bộ lọc hiện tại.</p>';
+  }
+
+  // Top từ hay sai nhất
+  const weakBox=document.getElementById("weakestList");
+  if(weakBox){
+    const ranked=db.words
+      .filter(w=>(w.wrongCount||0)>0)
+      .sort((a,b)=>(b.wrongCount||0)-(a.wrongCount||0))
+      .slice(0,8);
+    if(!ranked.length){
+      weakBox.innerHTML='<p class="muted">Chưa có từ nào bị sai trong game. Hãy luyện game để theo dõi từ khó.</p>';
+    }else{
+      weakBox.innerHTML=ranked.map(w=>`
+        <div class="weak-item">
+          <div>
+            <b>${esc(w.term)}</b>
+            <small>${esc(w.meaning)} · ${esc(db.groups.find(g=>g.id===w.group)?.name||"")} (${esc(w.part)})</small>
+          </div>
+          <span class="pill" style="background:#fff0f0;color:var(--red)">Sai ${w.wrongCount} lần</span>
+        </div>
+      `).join("");
+    }
+  }
+}
+
+function practiceWeakestWords(){
+  const ranked=db.words
+    .filter(w=>(w.wrongCount||0)>0)
+    .sort((a,b)=>(b.wrongCount||0)-(a.wrongCount||0))
+    .slice(0,10);
+  if(!ranked.length){
+    alert("Chưa có từ sai nào để ôn nhanh.");
+    return;
+  }
+  setView("game");
+  startGame(ranked);
+}
+
+function rateCard(v){
+  if(!deck.length)return;
+  let w=deck[cardIndex];
+  let ref=db.words.find(x=>x.id===w.id);
+  ref.rating=v;
+  checkPartStreakCompletion(ref);
+  save();
+  renderGroups();
+  nextCard();
+  renderStreakAndStats();
+}
 function shuffleCards(){deck.sort(()=>Math.random()-.5);cardIndex=0;flipped=false;renderCard()}
 function resetRatings(){if(!confirm("Xóa trạng thái đã thuộc/chưa thuộc của các từ trong phạm vi này?"))return;groupWords().forEach(w=>{let x=db.words.find(z=>z.id===w.id);x.rating=null});save();buildDeck();renderGroups()}
 const descriptions={
@@ -268,14 +497,22 @@ const descriptions={
 };
 function chooseMode(m,btn){mode=m;document.querySelectorAll(".modebar button").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));startGame()}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function startGame(){
+function pickSmartWords(pool,count){
+  // Ưu tiên từ đánh dấu chưa thuộc (false) -> chưa học (null) -> đã thuộc (true)
+  const hard=shuffle(pool.filter(w=>w.rating===false));
+  const unseen=shuffle(pool.filter(w=>w.rating===null));
+  const known=shuffle(pool.filter(w=>w.rating===true));
+  return [...hard,...unseen,...known].slice(0,count);
+}
+
+function startGame(customWords=null){
   const pool=groupWords();
+  const distractorPool=pool.length>=4?pool:db.words;
   const requested=Number(document.getElementById("questionCount").value);
-  const count=Math.min(requested,pool.length);
+  const words=customWords?shuffle(customWords):pickSmartWords(pool,Math.min(requested,pool.length));
 
-  let words=shuffle(pool).slice(0,count);
-
-  gameQuestions=words.map(w=>makeQuestion(w,pool));
+  wrongWords=[];
+  gameQuestions=words.map(w=>makeQuestion(w,distractorPool));
   gameIndex=0;
   gameScore=0;
   gameAnswered=false;
@@ -292,18 +529,22 @@ function makeQuestion(w,pool){
 
   if(mode==="envi"){
     return {
+      word:w,
       type:"text",
       prompt:w.term,
       correct:w.meaning,
+      syn:w.syn||"",
       explain:w.term+" = "+w.meaning
     };
   }
 
   if(mode==="vien"){
     return {
+      word:w,
       type:"text",
       prompt:w.meaning,
       correct:w.term,
+      syn:w.syn||"",
       explain:w.meaning+" = "+w.term
     };
   }
@@ -311,6 +552,7 @@ function makeQuestion(w,pool){
   if(mode==="match"){
     let matchOptions=shuffle([w,...distractors]);
     return {
+      word:w,
       prompt:w.term,
       options:matchOptions.map(x=>x.meaning),
       answer:matchOptions.findIndex(x=>x.id===w.id),
@@ -320,6 +562,7 @@ function makeQuestion(w,pool){
 
   if(mode==="guess"){
     return {
+      word:w,
       prompt:w.definition||("Which term means: "+w.meaning+"?"),
       options:options.map(x=>x.term),
       answer,
@@ -328,9 +571,10 @@ function makeQuestion(w,pool){
   }
 
   if(mode==="fill"){
+    let cleanFirst=w.term.replace(/\([^)]*\)/g,"").trim().split(/[\s/]+/)[0];
     let prompt=(w.example||"The parties must consider the ______.")
       .replace(
-        new RegExp(w.term.split(" ")[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),"i"),
+        new RegExp(cleanFirst.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),"i"),
         "________"
       );
 
@@ -339,6 +583,7 @@ function makeQuestion(w,pool){
     }
 
     return {
+      word:w,
       prompt,
       options:options.map(x=>x.term),
       answer,
@@ -347,11 +592,31 @@ function makeQuestion(w,pool){
   }
 
   return {
+    word:w,
     prompt:w.definition||("In a legal context, which term means “"+w.meaning+"”?"),
     options:options.map(x=>x.term),
     answer,
     explain:w.term+" — "+w.meaning
   };
+}
+
+function recordWrong(word){
+  if(!word) return;
+  if(!wrongWords.some(x=>x.id===word.id)) wrongWords.push(word);
+  // Tự động đánh dấu từ sai thành "Chưa thuộc" nếu chưa từng thuộc
+  const ref=db.words.find(x=>x.id===word.id);
+  if(ref){
+    ref.wrongCount=(ref.wrongCount||0)+1;
+    if(ref.rating===null) ref.rating=false;
+    save();
+    renderGroups();
+    renderStreakAndStats();
+  }
+}
+
+function reviewWrongWords(){
+  if(!wrongWords.length) return;
+  startGame([...wrongWords]);
 }
 
 function renderGame(){
@@ -361,17 +626,22 @@ function renderGame(){
     gameScore+" / "+(gameQuestions.length*10);
 
   if(!gameQuestions.length){
-    area.innerHTML='<p class="muted">Chưa có từ trong phạm vi này. Hãy thêm từ ở mục Quản lý từ.</p>';
+    area.innerHTML='<p class="muted">Không có từ phù hợp với bộ lọc hiện tại. Hãy đổi bộ lọc Mức độ/Part hoặc thêm từ mới.</p>';
     return;
   }
 
   if(gameDone){
+    const wrongBtn=wrongWords.length
+      ? `<button class="danger" style="margin-left:8px" onclick="reviewWrongWords()">↻ Ôn lại ${wrongWords.length} từ vừa sai</button>`
+      : "";
     area.innerHTML=`
       <div class="quiz-question" style="text-align:center">
         <div style="font-size:38px">🏆</div>
         <h2 style="margin:4px">${gameScore} / ${gameQuestions.length*10}</h2>
-        <p class="muted">Bạn đã hoàn thành lượt chơi ${descriptions[mode].toLowerCase()}</p>
-        <button onclick="startGame()">Chơi lượt mới</button>
+        <p class="muted">${wrongWords.length?`Bạn làm sai ${wrongWords.length} từ trong lượt này.`:"Xuất sắc! Bạn trả lời đúng toàn bộ lượt chơi."}</p>
+        <div style="margin-top:12px">
+          <button onclick="startGame()">Chơi lượt mới</button>${wrongBtn}
+        </div>
       </div>`;
     return;
   }
@@ -381,7 +651,7 @@ function renderGame(){
   let content = q.type==="text"
     ? `
       <input id="textAnswer"
-        placeholder="Nhập câu trả lời của bạn..."
+        placeholder="Nhập câu trả lời của bạn (không cần gõ loại từ trong ngoặc)..."
         autocomplete="off"
         onkeydown="if(event.key==='Enter')submitTextAnswer()">
       <button style="margin-top:12px" onclick="submitTextAnswer()">Kiểm tra</button>
@@ -409,34 +679,80 @@ function renderGame(){
     <div style="display:flex;justify-content:flex-end;margin-top:14px">
       <button id="nextGame" disabled onclick="advanceGame()">Câu tiếp theo →</button>
     </div>`;
+
+  if(q.type==="text"){
+    const inp=document.getElementById("textAnswer");
+    if(inp) inp.focus();
+  }
 }
 
-  
-function answerGame(i){if(gameAnswered)return;gameAnswered=true;let q=gameQuestions[gameIndex];let good=i===q.answer;if(good)gameScore+=10;q.options.forEach((_,j)=>{let b=document.getElementById("ans"+j);b.disabled=true;if(j===q.answer)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});let f=document.getElementById("feedback");f.className="feedback "+(good?"good":"bad");f.innerHTML=(good?"✓ Chính xác! +10 điểm":"✕ Chưa chính xác.")+"<br>"+esc(q.explain);document.getElementById("nextGame").disabled=false;document.getElementById("gameScore").textContent=gameScore+" / "+(gameQuestions.length*10)}
+function answerGame(i){
+  if(gameAnswered)return;
+  gameAnswered=true;
+  let q=gameQuestions[gameIndex];
+  let good=i===q.answer;
+  if(good) gameScore+=10;
+  else recordWrong(q.word);
+
+  q.options.forEach((_,j)=>{
+    let b=document.getElementById("ans"+j);
+    b.disabled=true;
+    if(j===q.answer)b.classList.add("correct");
+    else if(j===i)b.classList.add("wrong");
+  });
+  let f=document.getElementById("feedback");
+  f.className="feedback "+(good?"good":"bad");
+  f.innerHTML=(good?"✓ Chính xác! +10 điểm":"✕ Chưa chính xác.")+"<br>"+esc(q.explain);
+  document.getElementById("nextGame").disabled=false;
+  document.getElementById("gameScore").textContent=gameScore+" / "+(gameQuestions.length*10);
+}
+
+function normalizeText(s){
+  return String(s||"")
+    .toLowerCase()
+    .replace(/\([^)]*\)/g," ")      // bỏ phần trong ngoặc như (np), (n), (L/C)
+    .replace(/[-–—]/g," ")          // chuẩn hóa gạch nối
+    .replace(/[.,:;!?'"“”‘’]/g," ") // bỏ dấu câu
+    .replace(/\s+/g," ")
+    .trim();
+}
+
 function submitTextAnswer(){
   if(gameAnswered) return;
 
   const input=document.getElementById("textAnswer");
   if(!input) return;
 
-  const userAnswer=input.value.trim().toLowerCase();
+  const rawUser=input.value.trim();
+  const userNorm=normalizeText(rawUser);
   const q=gameQuestions[gameIndex];
 
-  if(!userAnswer){
+  if(!userNorm){
     alert("Hãy nhập câu trả lời trước khi kiểm tra.");
     return;
   }
 
   gameAnswered=true;
 
-  const accepted=q.correct
-    .split(/[;,/]/)
-    .map(x=>x.trim().toLowerCase())
-    .filter(Boolean);
+  // Tách các phương án đáp án chuẩn + đồng nghĩa (nếu chế độ vien)
+  const rawCandidates=[
+    ...q.correct.split(/[;,/]/),
+    ...(mode==="vien" && q.syn ? q.syn.split(/[;,]/) : [])
+  ];
 
-  const good=accepted.includes(userAnswer);
+  const accepted=rawCandidates
+    .map(x=>normalizeText(x))
+    .filter(x=>x.length>=2);
+
+  // Khớp chính xác sau chuẩn hóa, hoặc với nghĩa tiếng Việt dài thì chấp nhận khớp cụm chính (>= 60% độ dài)
+  const good=accepted.some(ans=>{
+    if(ans===userNorm) return true;
+    if(mode==="envi" && userNorm.length>=6 && (ans.includes(userNorm)||userNorm.includes(ans))) return true;
+    return false;
+  });
 
   if(good) gameScore+=10;
+  else recordWrong(q.word);
 
   input.disabled=true;
 
@@ -444,7 +760,8 @@ function submitTextAnswer(){
   feedback.className="feedback "+(good?"good":"bad");
   feedback.innerHTML=
     (good?"✓ Chính xác! +10 điểm":"✕ Chưa chính xác.")
-    +"<br>Đáp án: "+esc(q.correct);
+    +"<br>Đáp án chuẩn: <b>"+esc(q.correct)+"</b>"
+    +(q.syn?`<br><small>Đồng nghĩa: ${esc(q.syn)}</small>`:"");
 
   document.getElementById("nextGame").disabled=false;
   document.getElementById("gameScore").textContent=
@@ -459,7 +776,7 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"appli
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.groups)||!Array.isArray(x.words))throw Error();db=x;save();selectedGroup="all";selectedPart="all";refreshAll();alert("Đã nhập dữ liệu.");}catch(err){alert("File JSON không đúng định dạng.");}};r.readAsText(f);e.target.value=""}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.addEventListener("keydown",e=>{if(view==="study"&&e.code==="Space"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();flipCard()}});
-applyTheme(localStorage.getItem("legalEnglishTheme")||"light");renderGroups();buildDeck();renderManage();startGame();
+applyTheme(localStorage.getItem("legalEnglishTheme")||"light");renderGroups();buildDeck();renderManage();startGame();renderStreakAndStats();
 </script>
 </body>
 </html>
