@@ -411,72 +411,7 @@ function renderGame(){
     </div>`;
 }
 
-  let distractors=shuffle(pool.filter(x=>x.id!==w.id)).slice(0,3);
-  let options=shuffle([w,...distractors]);
-  let answer=options.findIndex(x=>x.id===w.id);
-
-  if(mode==="envi"){
-    return {
-      type:"text",
-      prompt:w.term,
-      correct:w.meaning,
-      explain:w.term+" = "+w.meaning
-    };
-  }
-
-  if(mode==="vien"){
-    return {
-      type:"text",
-      prompt:w.meaning,
-      correct:w.term,
-      explain:w.meaning+" = "+w.term
-    };
-  }
-
-  if(mode==="match"){
-    return {
-      prompt:w.term,
-      options:shuffle([w,...distractors]).map(x=>x.meaning),
-      answer:shuffle([w,...distractors]).findIndex(x=>x.id===w.id),
-      explain:w.term+" = "+w.meaning
-    };
-  }
-
-  if(mode==="guess"){
-    return {
-      prompt:w.definition||("Which term means: "+w.meaning+"?"),
-      options:options.map(x=>x.term),
-      answer,
-      explain:w.term+" — "+w.meaning
-    };
-  }
-
-  if(mode==="fill"){
-    let prompt=(w.example||"The parties must consider the ______.")
-      .replace(
-        new RegExp(w.term.split(" ")[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),"i"),
-        "________"
-      );
-
-    if(prompt===w.example&&w.example){
-      prompt=w.example+" (Which term is being tested?)";
-    }
-
-    return {
-      prompt,
-      options:options.map(x=>x.term),
-      answer,
-      explain:w.term+" — "+w.meaning
-    };
-  }
-
-  return {
-    prompt:w.definition||("In a legal context, which term means “"+w.meaning+"”?"),
-    options:options.map(x=>x.term),
-    answer,
-    explain:w.term+" — "+w.meaning
-  };
-let area=document.getElementById("gameArea");document.getElementById("gameScore").textContent=gameScore+" / "+(gameQuestions.length*10);if(!gameQuestions.length){area.innerHTML='<p class="muted">Chưa có từ trong phạm vi này. Hãy thêm từ ở mục Quản lý từ.</p>';return}if(gameDone){area.innerHTML=`<div class="quiz-question" style="text-align:center"><div style="font-size:38px">🏆</div><h2 style="margin:4px">${gameScore} / ${gameQuestions.length*10}</h2><p class="muted">Bạn đã hoàn thành lượt chơi ${descriptions[mode].toLowerCase()}</p><button onclick="startGame()">Chơi lượt mới</button></div>`;return}let q=gameQuestions[gameIndex];area.innerHTML=`<div class="sub" style="margin-top:18px">Câu ${gameIndex+1} / ${gameQuestions.length}</div><div class="progress"><span style="width:${gameIndex/gameQuestions.length*100}%"></span></div><div class="quiz-question">${esc(q.prompt)}</div><div class="answers">${q.options.map((o,i)=>`<button class="answer" id="ans${i}" onclick="answerGame(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}</div><div id="feedback"></div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button id="nextGame" disabled onclick="advanceGame()">Câu tiếp theo →</button></div>`
+  
 function answerGame(i){if(gameAnswered)return;gameAnswered=true;let q=gameQuestions[gameIndex];let good=i===q.answer;if(good)gameScore+=10;q.options.forEach((_,j)=>{let b=document.getElementById("ans"+j);b.disabled=true;if(j===q.answer)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});let f=document.getElementById("feedback");f.className="feedback "+(good?"good":"bad");f.innerHTML=(good?"✓ Chính xác! +10 điểm":"✕ Chưa chính xác.")+"<br>"+esc(q.explain);document.getElementById("nextGame").disabled=false;document.getElementById("gameScore").textContent=gameScore+" / "+(gameQuestions.length*10)}
 function submitTextAnswer(){
   if(gameAnswered) return;
@@ -517,7 +452,7 @@ function submitTextAnswer(){
 }
 function advanceGame(){if(gameIndex===gameQuestions.length-1){gameDone=true;renderGame()}else{gameIndex++;gameAnswered=false;renderGame()}}
 function createGroup(){let name=document.getElementById("newGroupName").value.trim(),parts=document.getElementById("newParts").value.split(/[;,]/).map(x=>x.trim()).filter(Boolean);if(!name){alert("Hãy nhập tên nhóm.");return}if(!parts.length){alert("Hãy nhập ít nhất một Part.");return}let id="g"+Date.now();db.groups.push({id,name,parts});save();document.getElementById("newGroupName").value="";document.getElementById("newParts").value="";selectedGroup=id;selectedPart="all";refreshAll();alert("Đã tạo "+name+". Bạn có thể thêm từ ở biểu mẫu bên dưới.");}
-function addWord(){let group=document.getElementById("entryGroup").value,part=document.getElementById("entryPart").value.trim(),term=document.getElementById("entryTerm").value.trim(),meaning=document.getElementById("entryMeaning").value.trim();if(!group||!term||!meaning){alert("Cần chọn nhóm và nhập từ tiếng Anh cùng nghĩa tiếng Việt.");return}let g=db.groups.find(x=>x.id===group);if(part&&!g.parts.includes(part)){g.parts.push(part)}db.words.push({id:"w"+Date.now(),group,part:part||g.parts[0],term,meaning,syn:document.getElementById("entrySyn").value.trim(),ant:document.getElementById("entryAnt").value.trim(),example:document.getElementById("entryExample").value.trim(),definition:document.getElementById("entryDefinition").value.trim(),rating:null});save();["entryTerm","entryMeaning","entrySyn","entryAnt","entryExample","entryDefinition"].forEach(id=>document.getElementById(id).value="");refreshAll();alert("Đã lưu từ vựng.");}
+function addWord(){let group=document.getElementById("entryGroup").value,part=document.getElementById("entryPart").value.trim(),term=document.getElementById("entryTerm").value.trim(),meaning=document.getElementById("entryMeaning").value.trim();if(!group||!term||!meaning){alert("Cần chọn nhóm và nhập từ tiếng Anh cùng nghĩa tiếng Việt.");return}let g=db.groups.find(x=>x.id===group);if(part&&!g.parts.includes(part)){g.parts.push(part)}db.words.push({id:"w_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),group,part:part||g.parts[0],term,meaning,syn:document.getElementById("entrySyn").value.trim(),ant:document.getElementById("entryAnt").value.trim(),example:document.getElementById("entryExample").value.trim(),definition:document.getElementById("entryDefinition").value.trim(),rating:null});save();["entryTerm","entryMeaning","entrySyn","entryAnt","entryExample","entryDefinition"].forEach(id=>document.getElementById(id).value="");refreshAll();alert("Đã lưu từ vựng.");}
 function renderManage(){let sel=document.getElementById("entryGroup");sel.innerHTML=db.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");let words=groupWords();document.getElementById("wordList").innerHTML=words.length?words.map(w=>`<div class="wordrow"><div><b>${esc(w.term)}</b><small>${esc(w.part)} · ${esc(w.meaning)}</small></div><span class="pill">${esc(db.groups.find(g=>g.id===w.group)?.name||"")}</span></div>`).join(""):'<p class="muted">Chưa có từ trong phạm vi này.</p>';}
 function refreshAll(){renderGroups();buildDeck();renderManage();if(view==="game")startGame();}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="legal-english-vocabulary.json";a.click();URL.revokeObjectURL(a.href)}
