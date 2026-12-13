@@ -152,6 +152,47 @@ const initial=[
 ["Null and Void (adj phrase)", "Vô hiệu hoàn toàn", "Void; Invalid; Invalid ab initio", "Valid; Legally binding", "The court declared the arbitration agreement null and void.", "A phrase describing an agreement or instrument as having no legal effect."],
 ["Pursuant to (prep)", "Căn cứ theo / Theo quy định của", "In accordance with; Under", "", "Pursuant to Article 79, the seller is exempted from liability.", "A formal legal expression used to refer to a provision, law or contractual term."]
 ];
+const group3Words = [
+  // PART 1: Overview of Dispute Settlement Methods
+  ["Litigation (n)", "Tố tụng tòa án / Giải quyết tranh chấp tại Tòa án", "Court proceedings; Judicial process", "Out-of-court settlement; ADR", "Litigation is often considered more time-consuming and public than arbitration.", "A formal method of resolving disputes before a national court."],
+  ["Arbitration (n)", "Giải quyết tranh chấp bằng Trọng tài", "Arbitral proceedings", "Litigation", "Arbitration has become the primary method for resolving cross-border commercial disputes.", "A private method of dispute resolution based on the parties' agreement."],
+  ["Mediation (n)", "Hòa giải thương mại (Ngoài tòa án)", "Conciliation; Facilitated negotiation", "Adjudication; Binding arbitration", "Mediation allows disputing parties to retain full control over the outcome.", "A flexible, confidential, interest-based negotiation process assisted by a neutral third party."],
+  ["Mediator / Facilitator (n)", "Hòa giải viên / Bên trung gian hòa giải", "Conciliator; Neutral third party", "Arbitrator; Judge", "The mediator acts as a facilitator and has no authority to impose a decision.", "A neutral person who assists negotiations but has no authority to make a binding decision."],
+  ["Impose a Decision / Settlement (vp)", "Áp đặt quyết định / Áp đặt phương án giải quyết", "Dictate a solution; Render a binding order", "Facilitate a compromise", "Unlike an arbitrator, a mediator must not impose a settlement on the parties.", "To force or dictate a decision or solution upon the parties."],
+  ["Settlement Agreement (np)", "Thỏa thuận hòa giải thành / Hợp đồng hòa giải", "Mediated settlement agreement", "Litigated judgment", "The resulting settlement agreement is contractually binding on both parties.", "A written record of a successful mediation, generally binding as an agreement between the parties."],
+
+  // PART 2: Arbitration Agreement & Jurisdiction
+  ["Arbitration Agreement (np)", "Thỏa thuận trọng tài", "Arbitration clause; Submission agreement", "", "If a valid arbitration agreement exists, the court must refuse to hear the case.", "An agreement between parties to submit disputes to arbitration."],
+  ["Arbitral Seat / Place of Arbitration (np)", "Địa điểm trọng tài / Trụ sở pháp lý của trọng tài", "Legal seat of arbitration", "Venue of hearing", "The choice of the arbitral seat determines the procedural law governing the proceedings.", "The legal place of arbitration, which determines the procedural law and nationality of the award."],
+  ["Competence-Competence (np)", "Nguyên tắc Trọng tài tự quyết định thẩm quyền", "Jurisdiction on jurisdiction", "", "Under the principle of competence-competence, the tribunal can decide its own jurisdiction.", "The principle allowing an arbitral tribunal to rule on its own jurisdiction."],
+  ["Separability (n)", "Tính độc lập của thỏa thuận trọng tài", "Doctrine of severability; Autonomy of arbitration clause", "", "Separability ensures that the arbitration clause survives even if the main contract is void.", "The principle that an arbitration agreement is legally independent from the main contract."],
+  ["Stay of Proceedings / Stay Court Action (np/vp)", "Tạm dừng thủ tục tố tụng tại Tòa án", "Suspend litigation; Stay court proceedings", "", "The court stayed the proceedings and referred the parties to arbitration pursuant to their agreement.", "The suspension of court proceedings when a valid arbitration agreement applies."],
+
+  // PART 3: Arbitral Proceedings & Tribunal
+  ["Arbitral Tribunal (np)", "Hội đồng trọng tài", "Arbitration panel; Arbitral body", "", "The arbitral tribunal consisted of three independent arbitrators.", "A decision-making body consisting of one or more arbitrators."],
+  ["Arbitrator (n)", "Trọng tài viên", "Adjudicator; Neutral panellist", "", "Each party has the right to appoint one arbitrator to the tribunal.", "An independent person appointed to resolve a dispute through arbitration."],
+  ["Impartiality and Independence (np)", "Tính vô tư và độc lập", "Neutrality; Unbiasedness", "Conflict of interest; Bias", "Arbitrators must maintain strict impartiality and independence throughout the proceedings.", "The requirement that arbitrators remain neutral and free from improper influence."],
+  ["Disclosure Obligation (np)", "Nghĩa vụ công khai / Báo cáo sự cố xung đột lợi ích", "Duty to disclose; Duty of revelation", "", "The prospective arbitrator has a disclosure obligation regarding any past business relations.", "The duty to disclose facts or circumstances that may raise doubts about an arbitrator's independence or impartiality."],
+  ["Procedural Irregularities (np)", "Vi phạm / Lỗi thủ tục tố tụng", "Procedural defects; Due process violations", "", "Serious procedural irregularities can be valid grounds for setting aside an award.", "Errors or violations in the arbitration procedure, such as improper notice or denial of a party's right to be heard."],
+  ["In Confidence / Confidentiality (adv/n)", "Bảo mật / Sự bảo mật thông tin", "Private; Non-public", "Public hearing", "Mediation and arbitration proceedings are strictly conducted in confidence.", "The protection of confidential business information and dispute-related information from public disclosure."],
+
+  // PART 4: Arbitral Award & Enforcement
+  ["Arbitral Award (np)", "Phán quyết trọng tài", "Arbitration decision; Final award", "Court judgment", "The arbitral award is final and binding upon both parties.", "A decision resolving all or part of a dispute issued by an arbitral tribunal."],
+  ["Render an Award (vp)", "Tuyên / Ra phán quyết trọng tài", "Issue an award; Make an award", "", "The tribunal rendered a final award in favor of the claimant.", "To formally issue a decision by an arbitral tribunal."],
+  ["Finality / Not Subject to Appeal (n/adj)", "Tính chung thẩm / Không bị kháng cáo", "Binding effect; Non-appealable", "Subject to appeal", "Arbitral awards enjoy finality and are generally not subject to appeal on merits.", "The quality of an award being final and generally not appealable on its merits."],
+  ["Enforce an Award (vp)", "Cưỡng chế thi hành / Cho thi hành phán quyết", "Execute an award; Enforce compliance", "", "The winning party sought to enforce the foreign arbitral award in Vietnam.", "To obtain legal enforcement of an arbitral award through competent authorities."],
+  ["Set Aside an Award / Annulment (vp/n)", "Hủy bỏ phán quyết trọng tài", "Vacate an award; Nullify an award", "Confirm an award; Enforce an award", "A competent court at the arbitral seat may set aside the award for procedural flaws.", "The annulment of an arbitral award by a competent court at the arbitral seat."],
+  ["New York Convention 1958 (np)", "Công ước New York 1958 về công nhận và cho thi hành phán quyết trọng tài nước ngoài", "NYC 1958; 1958 Convention", "", "The New York Convention facilitates the recognition and enforcement of foreign awards worldwide.", "An international convention providing a framework for recognition and enforcement of foreign arbitral awards."],
+  ["Recognition and Enforcement (np)", "Công nhận và cho thi hành (Phán quyết nước ngoài)", "Exequatur process", "", "Chapter XXXV of the Civil Procedure Code governs the recognition and enforcement of foreign awards in Vietnam.", "The process by which a national court recognizes a foreign award and permits its enforcement."],
+  ["Grounds for Refusal (np)", "Căn cứ từ chối (Công nhận/Thi hành)", "Reasons for rejection; Non-recognition grounds", "", "Article 459 of the CPC lists the explicit grounds for refusal of recognition.", "Specific legal reasons allowing a court to refuse recognition or enforcement of an arbitral award."],
+
+  // PART 5: Legal Maxims & Supplementary Rules
+  ["Public Policy (np)", "Trật tự công cộng / Chính sách công", "Ordre public", "", "A foreign arbitral award will be refused enforcement if it violates basic principles of Vietnamese public policy.", "A fundamental legal principle that may justify refusing enforcement of an award that violates the enforcing state's basic legal values."],
+  ["Lex Arbitri (np)", "Luật tố tụng trọng tài", "Law of the arbitral seat; Curial law", "", "The tribunal applied the lex arbitri of Singapore to resolve procedural challenges.", "The procedural law governing arbitration at the arbitral seat."],
+  ["Lex Mercatoria (np)", "Luật thương gia quốc tế / Tập quán thương mại quốc tế", "International Law Merchant; Transnational commercial law", "", "The arbitrators decided the dispute by reference to general principles of lex mercatoria.", "A body of international commercial principles, customs and practices recognized by merchants."],
+  ["Ex Aequo et Bono / Amiable Compositeur (phrase/np)", "Xử theo lẽ công bằng / Trọng tài hòa giải công bằng", "Equity decision; Decision in fairness", "", "The tribunal may act as an amiable compositeur only if explicitly authorized by the parties.", "The authority to decide a dispute according to fairness and equity when expressly authorized by the parties."],
+  ["Primary Jurisdiction (np)", "Tòa án có thẩm quyền nguyên phát", "Court of origin; Court of the seat", "", "The court of primary jurisdiction is the court where the arbitral award was made.", "The jurisdiction of the courts at the arbitral seat to consider applications to set aside an award."]
+];
 const seedGroups=[
   {id:"g1",name:"Nhóm 1",parts:["Part 1","Part 2","Part 3"]},
   {id:"g2",name:"Nhóm 2",parts:["Part 4","Part 5","Part 6"]},
@@ -245,7 +286,133 @@ function startGame(){
   document.getElementById("gameModeDesc").textContent=descriptions[mode];
   renderGame();
 }
+
 function makeQuestion(w,pool){
+  let distractors=shuffle(pool.filter(x=>x.id!==w.id)).slice(0,3);
+  let options=shuffle([w,...distractors]);
+  let answer=options.findIndex(x=>x.id===w.id);
+
+  if(mode==="envi"){
+    return {
+      type:"text",
+      prompt:w.term,
+      correct:w.meaning,
+      explain:w.term+" = "+w.meaning
+    };
+  }
+
+  if(mode==="vien"){
+    return {
+      type:"text",
+      prompt:w.meaning,
+      correct:w.term,
+      explain:w.meaning+" = "+w.term
+    };
+  }
+
+  if(mode==="match"){
+    let matchOptions=shuffle([w,...distractors]);
+    return {
+      prompt:w.term,
+      options:matchOptions.map(x=>x.meaning),
+      answer:matchOptions.findIndex(x=>x.id===w.id),
+      explain:w.term+" = "+w.meaning
+    };
+  }
+
+  if(mode==="guess"){
+    return {
+      prompt:w.definition||("Which term means: "+w.meaning+"?"),
+      options:options.map(x=>x.term),
+      answer,
+      explain:w.term+" — "+w.meaning
+    };
+  }
+
+  if(mode==="fill"){
+    let prompt=(w.example||"The parties must consider the ______.")
+      .replace(
+        new RegExp(w.term.split(" ")[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),"i"),
+        "________"
+      );
+
+    if(prompt===w.example&&w.example){
+      prompt=w.example+" (Which term is being tested?)";
+    }
+
+    return {
+      prompt,
+      options:options.map(x=>x.term),
+      answer,
+      explain:w.term+" — "+w.meaning
+    };
+  }
+
+  return {
+    prompt:w.definition||("In a legal context, which term means “"+w.meaning+"”?"),
+    options:options.map(x=>x.term),
+    answer,
+    explain:w.term+" — "+w.meaning
+  };
+}
+
+function renderGame(){
+  let area=document.getElementById("gameArea");
+
+  document.getElementById("gameScore").textContent=
+    gameScore+" / "+(gameQuestions.length*10);
+
+  if(!gameQuestions.length){
+    area.innerHTML='<p class="muted">Chưa có từ trong phạm vi này. Hãy thêm từ ở mục Quản lý từ.</p>';
+    return;
+  }
+
+  if(gameDone){
+    area.innerHTML=`
+      <div class="quiz-question" style="text-align:center">
+        <div style="font-size:38px">🏆</div>
+        <h2 style="margin:4px">${gameScore} / ${gameQuestions.length*10}</h2>
+        <p class="muted">Bạn đã hoàn thành lượt chơi ${descriptions[mode].toLowerCase()}</p>
+        <button onclick="startGame()">Chơi lượt mới</button>
+      </div>`;
+    return;
+  }
+
+  let q=gameQuestions[gameIndex];
+
+  let content = q.type==="text"
+    ? `
+      <input id="textAnswer"
+        placeholder="Nhập câu trả lời của bạn..."
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter')submitTextAnswer()">
+      <button style="margin-top:12px" onclick="submitTextAnswer()">Kiểm tra</button>
+    `
+    : `
+      <div class="answers">
+        ${q.options.map((o,i)=>`
+          <button class="answer" id="ans${i}" onclick="answerGame(${i})">
+            ${String.fromCharCode(65+i)}. ${esc(o)}
+          </button>
+        `).join("")}
+      </div>
+    `;
+
+  area.innerHTML=`
+    <div class="sub" style="margin-top:18px">
+      Câu ${gameIndex+1} / ${gameQuestions.length}
+    </div>
+    <div class="progress">
+      <span style="width:${gameIndex/gameQuestions.length*100}%"></span>
+    </div>
+    <div class="quiz-question">${esc(q.prompt)}</div>
+    ${content}
+    <div id="feedback"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px">
+      <button id="nextGame" disabled onclick="advanceGame()">Câu tiếp theo →</button>
+    </div>`;
+}
+
   let distractors=shuffle(pool.filter(x=>x.id!==w.id)).slice(0,3);
   let options=shuffle([w,...distractors]);
   let answer=options.findIndex(x=>x.id===w.id);
