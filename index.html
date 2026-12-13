@@ -359,6 +359,30 @@ const group3Part1Extra = [
   ["Non-binding Proposal (np)", "Đề xuất giải pháp không có giá trị bắt buộc", "Non-binding recommendation; Advisory suggestion", "", "The mediator may make non-binding proposals for settlement at any stage.", "A settlement option suggested by a mediator that has no binding force unless both parties voluntarily agree and sign it."]
 ];
 
+const group3Part3Extra = [
+  ["Challenge of Arbitrator (np)", "Khiếu nại / Thách thức tư cách trọng tài viên", "Challenge to an arbitrator; Disqualification of arbitrator", "", "A party may lodge a challenge of arbitrator if there exist circumstances giving rise to justifiable doubts as to their impartiality.", "Under Article 12 of the UNCITRAL Model Law and Article 42 of Vietnam's LCA 2010, a party's request to disqualify an arbitrator based on justifiable doubts about impartiality or independence."],
+  ["Statement of Claim & Statement of Defense (np)", "Đơn khởi kiện & Bản tự bảo vệ / Đơn giải trình", "Claimant's submission & Respondent's reply", "", "The respondent must submit its statement of defense within thirty days of receiving the statement of claim.", "The initial arbitral pleadings setting out the Claimant's claims and relief sought and the Respondent's factual and legal defenses."],
+  ["Terms of Reference (TOR) (np)", "Điều khoản tham chiếu / Văn bản xác định thẩm quyền tố tụng", "Arbitral reference document", "", "Under ICC Rules, the tribunal and parties sign the Terms of Reference to establish the roadmap of the arbitration.", "A procedural document under ICC arbitration summarizing the parties, tribunal details, claims, and issues to be determined."],
+  ["Ad Hoc Arbitration vs. Institutional Arbitration (np)", "Trọng tài vụ việc so với Trọng tài quy chế (Trung tâm trọng tài)", "Non-institutional vs. Administered arbitration", "", "Institutional arbitration is administered by an established arbitration center like VIAC or SIAC, unlike ad hoc arbitration.", "Arbitration administered by an institution (VIAC, ICC, SIAC) under its rules versus non-administered arbitration organized directly by the parties."],
+  ["Rules of Evidence / Document Production (np)", "Quy tắc về chứng cứ / Việc xuất trình chứng từ", "Discovery of documents; Evidentiary rules", "", "The tribunal applied the IBA Rules on the Taking of Evidence in International Arbitration.", "Evidentiary procedures—often guided by the IBA Rules—bridging Common Law document discovery and Civil Law evidentiary approaches."]
+];
+
+const group3Part4Extra = [
+  ["Partial / Interim Award vs. Final Award (np)", "Phán quyết một phần / Tạm thời so với Phán quyết chung thẩm", "Preliminary award vs. Definitive award", "", "The tribunal issued a partial award on liability before determining the quantum of damages in the final award.", "A partial award resolves a specific preliminary issue such as jurisdiction or liability before the final award determines remaining issues like quantum."],
+  ["Merits of the Case / Merits of the Award (np)", "Nội dung vụ tranh chấp / Nội dung phán quyết", "Substance of the dispute; Substantive issues", "", "The court reviewing the enforcement application cannot re-examine the merits of the case.", "The substantive factual and legal issues of a dispute, which national courts generally cannot re-examine during recognition and enforcement proceedings."],
+  ["Binding and Enforceable Award (np)", "Phán quyết có giá trị ràng buộc và bắt buộc thi hành", "Legally effective award; Executable decision", "", "An arbitral award becomes a binding and enforceable award once rendered in accordance with the lex arbitri.", "An award that takes binding legal effect upon issuance and may be enforced by competent courts or enforcement authorities."],
+  ["Exequatur / Order for Enforcement (n/np)", "Quyết định cho phép thi hành phán quyết trọng tài nước ngoài", "Enforcement order; Judicial confirmation", "", "The Vietnamese court issued an exequatur allowing the enforcement of the Singaporean award.", "A judicial order by a national court recognizing a foreign arbitral award and authorizing its enforcement within the territory."],
+  ["Suspension of Enforcement (np)", "Tạm đình chỉ / Tạm hoãn thi hành phán quyết", "Stay of execution; Temporary suspension of award", "", "Pursuant to Article 457 of the CPC, the court may order a suspension of enforcement while set-aside proceedings are pending in the country of origin.", "Under Articles 457 and 463 of Vietnam's CPC 2015, temporarily suspending enforcement proceedings while annulment proceedings are pending at the seat."]
+];
+
+const group3Part5Extra = [
+  ["Grounds for Setting Aside / Annulment Grounds (np)", "Các căn cứ hủy bỏ phán quyết trọng tài", "Vacatur grounds; Reasons for setting aside", "", "Article 68 of the Law on Commercial Arbitration 2010 specifies the explicit grounds for setting aside a domestic award.", "Statutory grounds (such as Article 68 of Vietnam's LCA 2010) allowing a competent court at the seat to annul an arbitral award."],
+  ["Fundamental Principles of Vietnamese Law (np)", "Các nguyên tắc cơ bản của pháp luật Việt Nam", "Public policy (Vietnamese statutory context)", "", "Vietnamese courts may set aside an award if it contradicts the fundamental principles of Vietnamese law.", "The statutory Vietnamese counterpart to public policy under Article 68(2)(dd) LCA 2010 and Article 459(2)(b) CPC 2015 for setting aside or refusing enforcement."],
+  ["Ex Officio Refusal / Ex Officio Grounds (np)", "Từ chối thi hành theo thẩm quyền đương nhiên (Tòa án tự xem xét)", "Sua sponte refusal; Mandatory court intervention", "", "Public policy violations constitute ex officio grounds for refusing recognition under Article V(2) of the New York Convention.", "Grounds under Article V(2) of the 1958 New York Convention (non-arbitrability and public policy) that a court raises on its own initiative without a party's motion."],
+  ["Lack of Proper Notice & Incapacity of Parties (np)", "Không được thông báo hợp lệ & Mất/Không có năng lực hành vi pháp lý", "Absence of due notice & Legal incapacity", "", "Lack of proper notice regarding the appointment of an arbitrator is a classic defense under the NYC 1958.", "Key defenses under Article V(1) of the 1958 New York Convention where a party lacked capacity or was not properly notified of the proceedings or arbitrator appointment."],
+  ["Scope of Submission to Arbitration (Ultra Petita) (np)", "Phạm vi thỏa thuận trọng tài / Ra phán quyết vượt quá yêu cầu", "Exceeding arbitral mandate; Excess of authority", "", "If an award deals with a dispute not contemplated by the submission to arbitration, it may be refused enforcement.", "A ground under Article V(1)(c) of the 1958 New York Convention for refusing enforcement when a tribunal decides matters beyond the parties' arbitration agreement."]
+];
+
 (function upgradeExisting(){
   if(!db.groups.some(g=>g.id==="g2")){
     db.groups.push({id:"g2",name:"Nhóm 2",parts:["Part 4","Part 5","Part 6"]});
@@ -504,6 +528,60 @@ const group3Part1Extra = [
       id:"g3p1w"+i,
       group:"g3",
       part:"Part 1",
+      term:x[0],
+      meaning:x[1],
+      syn:x[2],
+      ant:x[3],
+      example:x[4],
+      definition:x[5],
+      rating:null
+    });
+  });
+
+  group3Part3Extra.forEach((x,i)=>{
+    if(existing.has(x[0].toLowerCase())) return;
+    existing.add(x[0].toLowerCase());
+
+    db.words.push({
+      id:"g3p3w"+i,
+      group:"g3",
+      part:"Part 3",
+      term:x[0],
+      meaning:x[1],
+      syn:x[2],
+      ant:x[3],
+      example:x[4],
+      definition:x[5],
+      rating:null
+    });
+  });
+
+  group3Part4Extra.forEach((x,i)=>{
+    if(existing.has(x[0].toLowerCase())) return;
+    existing.add(x[0].toLowerCase());
+
+    db.words.push({
+      id:"g3p4w"+i,
+      group:"g3",
+      part:"Part 4",
+      term:x[0],
+      meaning:x[1],
+      syn:x[2],
+      ant:x[3],
+      example:x[4],
+      definition:x[5],
+      rating:null
+    });
+  });
+
+  group3Part5Extra.forEach((x,i)=>{
+    if(existing.has(x[0].toLowerCase())) return;
+    existing.add(x[0].toLowerCase());
+
+    db.words.push({
+      id:"g3p5w"+i,
+      group:"g3",
+      part:"Part 5",
       term:x[0],
       meaning:x[1],
       syn:x[2],
