@@ -279,6 +279,19 @@ const group1Part1Extra = [
   ["Transaction Costs (np)", "Chi phí giao dịch", "Commercial expenses; Legal overheads", "", "A uniform sales law contributes significantly to decreasing transaction costs.", "Costs incurred in negotiating contracts and researching foreign laws, which a uniform sales law helps reduce."]
 ];
 
+const group1Part2Extra = [
+  ["Subject to (approval) (adj phrase/prep)", "Tùy thuộc vào / Cần có sự chấp thuận", "Conditional upon; Contingent on", "", "The agreement is subject to approval by the Board of Directors.", "A common conditional contract phrase meaning the contract or offer takes effect only when the stated condition (such as approval) is satisfied."],
+  ["Subsequent Conduct (np)", "Hành vi tiếp theo (sau khi giao kết)", "Subsequent behavior; Course of performance", "", "Under Article 8(3) CISG, the court considers the subsequent conduct of the parties to interpret their intent.", "A key factor under Article 8(3) CISG used to interpret the parties' true intent when written contract terms are unclear."],
+  ["Withdrawal (of Offer) (n/vp)", "Rút lại chào hàng", "Retraction of offer", "", "An offer, even if it is irrevocable, may be withdrawn if the withdrawal reaches the offeree before or at the same time as the offer.", "Under Article 15 CISG, taking back an offer (even an irrevocable one) before or at the same time it reaches the offeree, distinct from revocation."],
+  ["Dispatch / Dispatch Rule (n/vp)", "Gửi đi / Quy tắc gửi đi", "Send out; Transmission", "", "Under Article 16(1) CISG, an offer cannot be revoked once the offeree has dispatched an acceptance.", "Under Article 16(1) CISG, the moment an acceptance is sent out, which immediately prevents the offeror from revoking the offer."],
+  ["Receipt Rule (np)", "Nguyên tắc đến tay (Chấp nhận chào hàng)", "Arrival principle", "Mailbox rule", "Under Article 18(2) CISG, acceptance takes effect at the moment the indication of assent reaches the offeror, following the receipt rule.", "A core CISG principle (Articles 18 & 24) under which acceptance becomes effective only when it reaches the offeror, contrary to the Common Law mailbox rule."],
+  ["Mailbox Rule (np)", "Quy tắc hòm thư (Thông luật)", "Postal acceptance rule", "Receipt rule", "Unlike the CISG's receipt rule, Common Law applies the mailbox rule, making acceptance effective upon dispatch.", "A Common Law rule under which a contract is formed at the moment an acceptance is dispatched (posted), contrasting with the CISG receipt rule."],
+  ["Late Acceptance (np)", "Chấp nhận chào hàng muộn / Quá hạn", "Delayed acceptance; Out-of-time acceptance", "", "Article 21 CISG sets out the conditions under which a late acceptance may still be valid.", "Under Article 21 CISG, an acceptance sent or received after the deadline, which is ineffective unless promptly validated by the offeror or delayed in transmission."],
+  ["Undue Delay (np)", "Sự chậm trễ bất hợp lý / Chậm trễ không đáng có", "Unreasonable delay; Inordinate delay", "Promptly; Without delay", "The offeror must object to non-material alterations without undue delay.", "A legal time standard in Articles 19(2) and 21 CISG requiring prompt notice within a reasonable time without unjustified delay."],
+  ["Sufficiently Definite (adj phrase)", "Đủ rõ ràng / Đủ xác định", "Sufficiently precise; Clear and specific", "", "A proposal is sufficiently definite if it indicates the goods and expressly or implicitly fixes the quantity and price.", "Under Article 14(1) CISG, the mandatory requirement for a proposal to be an offer by indicating the goods and fixing quantity and price."],
+  ["Freedom of Form / Unwritten Contract (np)", "Nguyên tắc tự do về hình thức / Hợp đồng không lập thành văn bản", "Informal contract; Absence of form requirement", "", "Article 11 CISG establishes freedom of form, allowing sales contracts to be proved by any means, including witnesses.", "Under Article 11 CISG, the principle that a sales contract need not be in writing unless a Contracting State has made an Article 96 reservation."]
+];
+
 (function upgradeExisting(){
   if(!db.groups.some(g=>g.id==="g2")){
     db.groups.push({id:"g2",name:"Nhóm 2",parts:["Part 4","Part 5","Part 6"]});
@@ -298,6 +311,24 @@ const group1Part1Extra = [
       id:"g1p1w"+i,
       group:"g1",
       part:"Part 1",
+      term:x[0],
+      meaning:x[1],
+      syn:x[2],
+      ant:x[3],
+      example:x[4],
+      definition:x[5],
+      rating:null
+    });
+  });
+
+  group1Part2Extra.forEach((x,i)=>{
+    if(existing.has(x[0].toLowerCase())) return;
+    existing.add(x[0].toLowerCase());
+
+    db.words.push({
+      id:"g1p2w"+i,
+      group:"g1",
+      part:"Part 2",
       term:x[0],
       meaning:x[1],
       syn:x[2],
