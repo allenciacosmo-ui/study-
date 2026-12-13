@@ -62,6 +62,22 @@ body[data-theme="dark"] .weak-bar{background:#32415c}
 .weak-item small{display:block;color:var(--muted);font-size:12px}
 body[data-theme="dark"] .streak-bar,body[data-theme="dark"] .stat-card,body[data-theme="dark"] .weak-item{background:#202c40;border-color:var(--line)}
 body[data-theme="dark"] .bar-track{background:#32415c}
+.tr-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.tr-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tr-dir{font-size:12px;font-weight:750;padding:4px 10px;border-radius:99px;background:var(--blue2);color:var(--blue)}
+.tr-dir.vien{background:#edfaf4;color:var(--green)}
+.tr-checklist{display:grid;gap:8px;margin-top:12px}
+.tr-check{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);font-size:13px;background:var(--panel)}
+.tr-check.ok{border-color:#75c5a3;background:#edfaf4;color:#116b49}
+.tr-check.miss{border-color:#e4a0a0;background:#fff1f1;color:#a83333}
+.tr-warn{margin-top:8px;padding:10px 12px;border-radius:11px;background:#fff8e6;border:1px solid #f0cf7b;color:#8a5a00;font-size:13px}
+.tr-box{margin-top:12px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#f7f9fc}
+.tr-box b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:4px}
+body[data-theme="dark"] .tr-dir.vien{background:#173b32;color:#a5f0ce}
+body[data-theme="dark"] .tr-check.ok{background:#173b32;color:#a5f0ce;border-color:#347b62}
+body[data-theme="dark"] .tr-check.miss{background:#46282e;color:#ffc1c1;border-color:#9b4c56}
+body[data-theme="dark"] .tr-warn{background:#3a2f15;border-color:#8a6a20;color:#ffe29a}
+body[data-theme="dark"] .tr-box{background:#202c40;border-color:var(--line)}
 @media(max-width:760px){.analytics-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.wrap{padding:18px 13px 40px}header{align-items:flex-start;flex-direction:column}.hero{align-items:flex-start;flex-direction:column}.groups{grid-template-columns:1fr}.study-layout{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.panel{padding:16px}.flashcard{min-height:280px}.formgrid{grid-template-columns:1fr}}
 
@@ -83,7 +99,7 @@ body[data-theme="dark"] .secondary{background:#2b3850;color:#e0e8f5} body[data-t
 <div class="wrap">
 <header>
  <div class="brand"><div class="logo">L</div><div><div class="eyebrow">Vocabulary learning workspace</div><h1>Legal English Studio</h1><p>CISG vocabulary · Flashcards & games</p></div></div>
- <nav class="tabs"><button class="tab active" id="tabStudy" onclick="setView('study')">▣ Học flashcard</button><button class="tab" id="tabGame" onclick="setView('game')">♟ Chơi game</button><button class="tab" id="tabStats" onclick="setView('stats')">📊 Thống kê</button><button class="tab" id="tabManage" onclick="setView('manage')">＋ Quản lý từ</button></nav><button class="secondary" id="themeToggle" onclick="toggleTheme()" title="Đổi giao diện">☾ Tối</button>
+ <nav class="tabs"><button class="tab active" id="tabStudy" onclick="setView('study')">▣ Học flashcard</button><button class="tab" id="tabGame" onclick="setView('game')">♟ Chơi game</button><button class="tab" id="tabExam" onclick="setView('exam')">📝 Luyện đề</button><button class="tab" id="tabStats" onclick="setView('stats')">📊 Thống kê</button><button class="tab" id="tabManage" onclick="setView('manage')">＋ Quản lý từ</button></nav><button class="secondary" id="themeToggle" onclick="toggleTheme()" title="Đổi giao diện">☾ Tối</button>
 </header>
 <div class="streak-bar" id="streakBar">
   <div class="streak-main">
@@ -176,6 +192,28 @@ body[data-theme="dark"] .secondary{background:#2b3850;color:#e0e8f5} body[data-t
  
  <div class="sub" id="gameModeDesc">Ghép thuật ngữ tiếng Anh với nghĩa tiếng Việt.</div>
  <div id="gameArea"></div>
+</section>
+<section id="examView" class="panel hidden">
+  <div class="panel-head">
+    <div>
+      <h3>Luyện đề · Legal Clause Translation (Phần 3 đề thi)</h3>
+      <div class="sub">Dịch câu/điều khoản 2 chiều & tự động soi từ khóa, giới từ và Modal Verbs</div>
+    </div>
+    <span class="pill" id="trProgressPill">0 / 15 câu đạt</span>
+  </div>
+  <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px">
+    <div style="min-width:250px;flex:1;max-width:340px">
+      <label for="trModeSelect" style="margin-top:0">Chế độ luyện dịch (5 câu/lượt)</label>
+      <select id="trModeSelect" onchange="startTranslationSession()">
+        <option value="mix">Hỗn hợp 2 chiều (Anh–Việt & Việt–Anh)</option>
+        <option value="en-vi">Chỉ Anh → Việt</option>
+        <option value="vi-en">Chỉ Việt → Anh</option>
+        <option value="retry">Ôn lại các câu “Cần luyện lại”</option>
+      </select>
+    </div>
+    <button class="secondary" onclick="startTranslationSession()">↻ Tạo lượt 5 câu mới</button>
+  </div>
+  <div id="examArea"></div>
 </section>
 <section id="manageView" class="panel hidden">
  <div class="panel-head"><div><h3>Quản lý bộ từ vựng</h3><div class="sub">Thêm Nhóm 2 (Part 4–6) hoặc các nhóm tiếp theo mà không làm mất Nhóm 1.</div></div></div>
@@ -861,7 +899,20 @@ function groupWords(){
     });
 }
 function selectStatus(s){selectedStatus=s;if(view==="study")buildDeck();if(view==="game")startGame();if(view==="stats")renderStreakAndStats();if(view==="manage")renderManage();}
-function setView(v){view=v;["study","game","stats","manage"].forEach(x=>{document.getElementById(x+"View").classList.toggle("hidden",x!==v);document.getElementById("tab"+x[0].toUpperCase()+x.slice(1)).classList.toggle("active",x===v)});if(v==="study")renderCard();if(v==="game")startGame();if(v==="stats")renderStreakAndStats();if(v==="manage")renderManage();}
+function setView(v){
+  view=v;
+  ["study","game","exam","stats","manage"].forEach(x=>{
+    const el=document.getElementById(x+"View");
+    const tab=document.getElementById("tab"+x[0].toUpperCase()+x.slice(1));
+    if(el) el.classList.toggle("hidden",x!==v);
+    if(tab) tab.classList.toggle("active",x===v);
+  });
+  if(v==="study")renderCard();
+  if(v==="game")startGame();
+  if(v==="exam")renderTranslationSession();
+  if(v==="stats")renderStreakAndStats();
+  if(v==="manage")renderManage();
+}
 function renderGroups(){let el=document.getElementById("groupCards");let html=`<button class="group ${selectedGroup==="all"?"selected":""}" onclick="selectGroup('all','all')"><h3>Toàn bộ từ vựng</h3><p>Tất cả nhóm và Part đã tạo</p><div class="count">${db.words.length} từ</div></button>`;db.groups.forEach(g=>{let n=db.words.filter(w=>w.group===g.id).length;html+=`<button class="group ${selectedGroup===g.id?"selected":""}" onclick="selectGroup('${g.id}','all')"><h3>${esc(g.name)}</h3><p>${esc(g.parts.join(" · "))}</p><div class="count">${n} từ</div></button>`});el.innerHTML=html;document.getElementById("totalStat").textContent=db.words.length;document.getElementById("groupStat").textContent=db.groups.length;document.getElementById("knownStat").textContent=db.words.filter(w=>w.rating===true).length;
 let pf=document.getElementById("partFilter");if(pf){let parts=selectedGroup==="all"?[...new Set(db.groups.flatMap(g=>g.parts))]:(db.groups.find(g=>g.id===selectedGroup)?.parts||[]);pf.innerHTML='<option value="all">Tất cả Part trong phạm vi</option>'+parts.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");pf.value=selectedPart;}
 }
@@ -1437,6 +1488,706 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"appli
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.groups)||!Array.isArray(x.words))throw Error();db=x;save();selectedGroup="all";selectedPart="all";refreshAll();alert("Đã nhập dữ liệu.");}catch(err){alert("File JSON không đúng định dạng.");}};r.readAsText(f);e.target.value=""}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.addEventListener("keydown",e=>{if(view==="study"&&e.code==="Space"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();flipCard()}});
+const translationBank=[
+  {
+    id:"tr1",dir:"en-vi",topic:"CISG · Modal Shall",
+    source:"The seller shall deliver the goods in conformity with the quantity, quality, and description required by the contract.",
+    reference:"Người bán phải (có nghĩa vụ) giao hàng hóa phù hợp với số lượng, chất lượng và mô tả theo yêu cầu của hợp đồng.",
+    trapNote:"Trong hợp đồng và CISG, 'shall' diễn đạt nghĩa vụ bắt buộc ('phải / có nghĩa vụ'), không dịch là 'sẽ'. Cụm 'in conformity with' dịch là 'phù hợp với'.",
+    checks:[
+      {label:"Modal 'shall' → phải / có nghĩa vụ",accept:["phải","có nghĩa vụ","bắt buộc"],warn:["sẽ"],warnMsg:"Bạn đang dùng từ 'sẽ' — với modal 'shall' trong hợp đồng, cần dịch là 'phải' hoặc 'có nghĩa vụ'."},
+      {label:"Cụm 'in conformity with' → phù hợp với",accept:["phù hợp với","tuân thủ","đúng với"]},
+      {label:"Thuật ngữ số lượng, chất lượng, mô tả",accept:["số lượng"]}
+    ]
+  },
+  {
+    id:"tr2",dir:"en-vi",topic:"CISG · Only if & Avoidance",
+    source:"The buyer may declare the contract avoided only if the seller's failure to perform amounts to a fundamental breach.",
+    reference:"Bên mua có quyền (có thể) tuyên bố hủy bỏ hợp đồng chỉ khi việc không thực hiện nghĩa vụ của bên bán cấu thành một vi phạm cơ bản.",
+    trapNote:"'May' diễn đạt quyền/sự tùy nghi ('có quyền / có thể'). 'Only if' ('chỉ khi') nhấn mạnh điều kiện bắt buộc để được tuyên bố hủy bỏ hợp đồng ('declare the contract avoided').",
+    checks:[
+      {label:"Modal 'may' → có quyền / có thể",accept:["có quyền","có thể"]},
+      {label:"Cụm điều kiện 'only if' → chỉ khi",accept:["chỉ khi"]},
+      {label:"'declare the contract avoided' → tuyên bố hủy bỏ hợp đồng",accept:["tuyên bố hủy","hủy bỏ hợp đồng","hủy hợp đồng"]},
+      {label:"Thuật ngữ 'fundamental breach' → vi phạm cơ bản",accept:["vi phạm cơ bản"]}
+    ]
+  },
+  {
+    id:"tr3",dir:"en-vi",topic:"CISG · Must & Reasonable Time",
+    source:"The buyer must give notice to the seller specifying the nature of the lack of conformity within a reasonable time after discovery.",
+    reference:"Bên mua bắt buộc phải thông báo cho bên bán, nêu rõ bản chất của sự không phù hợp trong một thời hạn hợp lý kể từ khi phát hiện.",
+    trapNote:"'Must' chỉ thủ tục/thời hạn bắt buộc theo Điều 39 CISG. 'Within a reasonable time' phải dịch rõ là 'trong (một) thời hạn/thời gian hợp lý', tránh dịch chung chung thành 'nhanh chóng'.",
+    checks:[
+      {label:"Modal 'must' → phải / bắt buộc",accept:["phải","bắt buộc"]},
+      {label:"'lack of conformity' → sự không phù hợp",accept:["không phù hợp"]},
+      {label:"'within a reasonable time' → trong thời hạn hợp lý",accept:["thời hạn hợp lý","thời gian hợp lý"]}
+    ]
+  },
+  {
+    id:"tr4",dir:"en-vi",topic:"CISG Art. 79 · To the extent that",
+    source:"A party is not liable for a failure to perform to the extent that the failure was caused by an impediment beyond its reasonable control.",
+    reference:"Một bên không phải chịu trách nhiệm đối với việc không thực hiện nghĩa vụ trong phạm vi mà việc đó do một trở ngại vượt quá khả năng kiểm soát hợp lý của mình gây ra.",
+    trapNote:"Cụm giới hạn 'to the extent that' dịch là 'trong phạm vi mà'. 'Impediment' theo Điều 79 CISG dịch chuẩn là 'trở ngại' (hoặc 'trở ngại khách quan').",
+    checks:[
+      {label:"Cụm giới hạn 'to the extent that' → trong phạm vi",accept:["trong phạm vi"]},
+      {label:"Thuật ngữ 'impediment' → trở ngại",accept:["trở ngại"]},
+      {label:"'beyond ... reasonable control' → vượt quá/ngoài tầm kiểm soát",accept:["vượt quá","ngoài khả năng kiểm soát","ngoài tầm kiểm soát"]}
+    ]
+  },
+  {
+    id:"tr5",dir:"en-vi",topic:"Arbitration · Dummy 'It' & Noun Clause",
+    source:"It remains uncertain whether a national court will enforce an award that was set aside at the arbitral seat.",
+    reference:"Việc liệu một tòa án quốc gia có cho thi hành một phán quyết đã bị hủy tại địa điểm trọng tài hay không vẫn chưa chắc chắn.",
+    trapNote:"Cấu trúc chủ ngữ giả 'It remains uncertain whether...' nên đưa mệnh đề 'whether...' lên đầu ('Việc liệu ... có ... hay không vẫn chưa chắc chắn'). 'Set aside' dịch là 'hủy bỏ'.",
+    checks:[
+      {label:"Cấu trúc 'It remains uncertain whether...' → chưa chắc chắn",accept:["chưa chắc chắn","không chắc chắn","vẫn còn bỏ ngỏ"]},
+      {label:"'enforce an award' → thi hành / cho thi hành phán quyết",accept:["thi hành"]},
+      {label:"'set aside' → bị hủy / hủy bỏ",accept:["bị hủy","hủy bỏ","hủy"]},
+      {label:"'arbitral seat' → địa điểm / trụ sở trọng tài",accept:["địa điểm trọng tài","trụ sở trọng tài","trụ sở pháp lý"]}
+    ]
+  },
+  {
+    id:"tr6",dir:"en-vi",topic:"Mediation · Shall & Shall not",
+    source:"Mediation sessions shall be conducted in confidence, and the mediator shall not impose a binding settlement on the parties.",
+    reference:"Các phiên hòa giải phải được tiến hành bảo mật, và hòa giải viên không được áp đặt một thỏa thuận giải quyết có tính ràng buộc lên các bên.",
+    trapNote:"Chú ý cặp Modal đối lập: 'shall' (nghĩa vụ bắt buộc: phải) và 'shall not' (cấm đoán: không được). 'In confidence' dịch là 'bảo mật / kín'.",
+    checks:[
+      {label:"Modal 'shall' → phải",accept:["phải","có nghĩa vụ"]},
+      {label:"Modal phủ định 'shall not' → không được",accept:["không được","bị cấm"]},
+      {label:"'in confidence' → bảo mật / kín",accept:["bảo mật","bí mật","kín"]},
+      {label:"'impose' → áp đặt",accept:["áp đặt"]}
+    ]
+  },
+  {
+    id:"tr7",dir:"en-vi",topic:"UCP 600 · Provided that & On their face",
+    source:"The issuing bank shall honor a complying presentation within five banking days, provided that the documents conform on their face.",
+    reference:"Ngân hàng phát hành phải thanh toán cho xuất trình phù hợp trong vòng năm ngày làm việc ngân hàng, với điều kiện là các chứng từ phù hợp trên bề mặt.",
+    trapNote:"'Provided that' dịch chuẩn là 'với điều kiện là'. 'On their face' là thuật ngữ UCP 600 chỉ việc kiểm tra 'trên bề mặt chứng từ / hình thức bên ngoài'.",
+    checks:[
+      {label:"Modal 'shall' → phải / có nghĩa vụ",accept:["phải","có nghĩa vụ"],warn:["sẽ"],warnMsg:"Không nên dịch 'shall' là 'sẽ' — ngân hàng phát hành có nghĩa vụ pháp lý bắt buộc phải thanh toán."},
+      {label:"'provided that' → với điều kiện là",accept:["với điều kiện"]},
+      {label:"'five banking days' → 5 ngày làm việc ngân hàng",accept:["5 ngày làm việc","năm ngày làm việc"]},
+      {label:"'on their face' → trên bề mặt / hình thức bên ngoài",accept:["trên bề mặt","bề mặt","hình thức bên ngoài"]}
+    ]
+  },
+  {
+    id:"tr8",dir:"en-vi",topic:"Incoterms 2020 · Dummy 'It' Undisputed",
+    source:"It is undisputed that under CIP Incoterms 2020, risk passes to the buyer at the point of delivery to the first carrier.",
+    reference:"Không ai tranh cãi rằng theo điều kiện CIP Incoterms 2020, rủi ro chuyển sang bên mua tại điểm giao hàng cho người vận chuyển đầu tiên.",
+    trapNote:"Cấu trúc 'It is undisputed that...' dịch là 'Không ai tranh cãi rằng / Điều hiển nhiên là...'. Lưu ý dưới CIP, rủi ro chuyển tại điểm giao hàng, không phải điểm đích.",
+    checks:[
+      {label:"Cấu trúc 'It is undisputed that' → không ai tranh cãi rằng",accept:["không ai tranh cãi","không thể tranh cãi","không có tranh cãi","hiển nhiên"]},
+      {label:"'risk passes' → rủi ro chuyển / chuyển giao rủi ro",accept:["rủi ro chuyển","chuyển giao rủi ro","rủi ro được chuyển"]},
+      {label:"'at the point of delivery' → tại điểm giao hàng",accept:["tại điểm giao hàng","tại nơi giao hàng","điểm giao hàng"]}
+    ]
+  },
+  {
+    id:"tr9",dir:"vi-en",topic:"CISG · Unless & Derogate from",
+    source:"Công ước CISG được áp dụng tự động trừ trường hợp các bên có thỏa thuận rõ ràng nhằm không áp dụng hoặc thay đổi quy định của Công ước.",
+    reference:"The CISG applies automatically unless the parties expressly agree to derogate from or exclude its provisions.",
+    trapNote:"'Trừ trường hợp' dịch bằng 'unless' hoặc 'except where'. 'Không áp dụng / thay đổi quy định' dùng đúng thuật ngữ CISG là 'derogate from'.",
+    checks:[
+      {label:"Cụm điều kiện 'unless / except where'",accept:["unless","except where"]},
+      {label:"Thuật ngữ 'derogate from'",accept:["derogate from"]},
+      {label:"'applies automatically'",accept:["applies automatically","automatically applies"]}
+    ]
+  },
+  {
+    id:"tr10",dir:"vi-en",topic:"CISG · Mitigate & Provided that",
+    source:"Bên bị vi phạm phải thực hiện các biện pháp hợp lý để hạn chế tổn thất, với điều kiện là các chi phí đó không vượt quá mức hợp lý.",
+    reference:"The aggrieved party shall take reasonable measures to mitigate the loss, provided that such expenses are not unreasonable.",
+    trapNote:"'Bên bị vi phạm' là 'aggrieved party / injured party'. 'Phải' dùng 'shall / must'. 'Hạn chế tổn thất' dùng động từ 'mitigate'. 'Với điều kiện là' dùng 'provided that'.",
+    checks:[
+      {label:"Modal 'shall / must'",accept:["shall","must"]},
+      {label:"'aggrieved party / injured party'",accept:["aggrieved party","injured party","non-breaching party"]},
+      {label:"Động từ 'mitigate'",accept:["mitigate"]},
+      {label:"Cụm 'provided that'",accept:["provided that","on condition that"]}
+    ]
+  },
+  {
+    id:"tr11",dir:"vi-en",topic:"Arbitration · Competence-Competence & Whether",
+    source:"Theo nguyên tắc tự quyết định thẩm quyền, hội đồng trọng tài phải xác định liệu thỏa thuận trọng tài có vô hiệu hay không.",
+    reference:"Under the principle of competence-competence, the arbitral tribunal must determine whether the arbitration agreement is null and void.",
+    trapNote:"Chú ý mệnh đề danh từ 'must determine whether...' (xác định liệu ... hay không) và thuật ngữ 'null and void' (vô hiệu).",
+    checks:[
+      {label:"'competence-competence'",accept:["competence competence","competence-competence"]},
+      {label:"Cấu trúc 'must/shall determine whether'",accept:["determine whether","decide whether"]},
+      {label:"'arbitral tribunal'",accept:["arbitral tribunal","tribunal"]},
+      {label:"'null and void'",accept:["null and void","void","invalid"]}
+    ]
+  },
+  {
+    id:"tr12",dir:"vi-en",topic:"Arbitration · May & Set aside",
+    source:"Tòa án có thẩm quyền tại địa điểm trọng tài có thể hủy bỏ phán quyết nếu phát hiện các vi phạm thủ tục tố tụng nghiêm trọng.",
+    reference:"A competent court at the arbitral seat may set aside the award if serious procedural irregularities are found.",
+    trapNote:"'Có thể / có quyền' của Tòa án dùng 'may'. 'Địa điểm trọng tài' dùng 'arbitral seat / place of arbitration'. 'Hủy bỏ phán quyết' dùng 'set aside / annul'.",
+    checks:[
+      {label:"Modal 'may'",accept:["may"]},
+      {label:"'arbitral seat / place of arbitration'",accept:["arbitral seat","place of arbitration"]},
+      {label:"'set aside / annul'",accept:["set aside","annul"]},
+      {label:"'procedural irregularities'",accept:["procedural irregularities","procedural defects"]}
+    ]
+  },
+  {
+    id:"tr13",dir:"vi-en",topic:"UCP 600 · Shall not & Except where",
+    source:"Ngân hàng không được từ chối thanh toán dựa trên hợp đồng mua bán gốc, trừ trường hợp có bằng chứng lừa đảo rõ ràng.",
+    reference:"The bank shall not refuse payment based on the underlying sale contract, except where clear evidence of fraud exists.",
+    trapNote:"'Không được' (cấm đoán) phải dùng 'shall not' hoặc 'may not' / 'must not'. 'Trừ trường hợp' dịch là 'except where' hoặc 'unless'.",
+    checks:[
+      {label:"Modal cấm 'shall not / may not / must not'",accept:["shall not","may not","must not"]},
+      {label:"'except where / unless'",accept:["except where","unless"]},
+      {label:"'underlying ... contract'",accept:["underlying contract","underlying sale contract","underlying sales contract"]},
+      {label:"'fraud'",accept:["fraud"]}
+    ]
+  },
+  {
+    id:"tr14",dir:"vi-en",topic:"CISG · In conjunction with & Without undue delay",
+    source:"Yêu cầu sửa chữa hàng hóa phải được đưa ra đồng thời với thông báo về sự không phù hợp mà không được chậm trễ bất hợp lý.",
+    reference:"A request for repair must be made in conjunction with the notice of lack of conformity without undue delay.",
+    trapNote:"Đây là câu luyện 2 cụm giới từ kinh điển Điều 46(3) CISG: 'in conjunction with' (đồng thời với) và 'without undue delay' (không chậm trễ bất hợp lý).",
+    checks:[
+      {label:"Modal 'must / shall'",accept:["must","shall"]},
+      {label:"'request for repair'",accept:["request for repair"]},
+      {label:"Giới từ 'in conjunction with'",accept:["in conjunction with"]},
+      {label:"Giới từ 'without undue delay'",accept:["without undue delay"]}
+    ]
+  },
+  {
+    id:"tr15",dir:"vi-en",topic:"CPC 2015 · Fundamental Principles",
+    source:"Tòa án Việt Nam có quyền từ chối công nhận và cho thi hành phán quyết trọng tài nước ngoài nếu phán quyết đó trái với các nguyên tắc cơ bản của pháp luật Việt Nam.",
+    reference:"Vietnamese courts may refuse recognition and enforcement of a foreign arbitral award if it contradicts the fundamental principles of Vietnamese law.",
+    trapNote:"'Có quyền' dùng 'may'. 'Công nhận và cho thi hành' dùng đúng cụm 'recognition and enforcement'. 'Nguyên tắc cơ bản của pháp luật Việt Nam' là 'fundamental principles of Vietnamese law'.",
+    checks:[
+      {label:"Modal 'may / entitled to'",accept:["may","entitled to","have the right to"]},
+      {label:"'recognition and enforcement'",accept:["recognition and enforcement"]},
+      {label:"'fundamental principles of Vietnamese law'",accept:["fundamental principles of vietnamese law"]}
+    ]
+  }
+];
+
+let trSession=[],trIndex=0,trChecked=false,trDone=false,trLastResult=null;
+
+function getTrStatus(){
+  if(!db.translationStatus) db.translationStatus={};
+  return db.translationStatus;
+}
+
+function normTr(s){
+  return String(s||"")
+    .toLowerCase()
+    .replace(/[.,:;!?'"“”‘’()]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function startTranslationSession(){
+  const modeVal=document.getElementById("trModeSelect")?.value||"mix";
+  const st=getTrStatus();
+  let pool=translationBank.slice();
+  if(modeVal==="en-vi") pool=pool.filter(q=>q.dir==="en-vi");
+  else if(modeVal==="vi-en") pool=pool.filter(q=>q.dir==="vi-en");
+  else if(modeVal==="retry") pool=pool.filter(q=>st[q.id]==="retry");
+
+  // Ưu tiên các câu đang đánh dấu Cần luyện lại -> chưa làm -> đã đạt
+  const retry=shuffle(pool.filter(q=>st[q.id]==="retry"));
+  const fresh=shuffle(pool.filter(q=>!st[q.id]));
+  const passed=shuffle(pool.filter(q=>st[q.id]==="pass"));
+  trSession=[...retry,...fresh,...passed].slice(0,5);
+  trIndex=0;
+  trChecked=false;
+  trDone=false;
+  trLastResult=null;
+  renderTranslationSession();
+}
+
+function checkTranslation(){
+  if(trChecked||!trSession.length) return;
+  const inp=document.getElementById("trInput");
+  if(!inp) return;
+  const raw=inp.value.trim();
+  if(!raw){alert("Hãy nhập bản dịch của bạn trước khi kiểm tra.");return;}
+
+  const q=trSession[trIndex];
+  const norm=normTr(raw);
+  const results=q.checks.map(c=>{
+    const matched=c.accept.find(k=>norm.includes(normTr(k)));
+    const warned=!matched && c.warn ? c.warn.find(w=>norm.includes(normTr(w))) : null;
+    return {check:c,ok:!!matched,matched,warned};
+  });
+
+  trChecked=true;
+  trLastResult=results;
+  renderTranslationSession(raw);
+}
+
+function markTranslation(status){
+  if(!trSession.length) return;
+  const q=trSession[trIndex];
+  getTrStatus()[q.id]=status;
+  save();
+  if(trIndex>=trSession.length-1){
+    trDone=true;
+    renderTranslationSession();
+  }else{
+    trIndex++;
+    trChecked=false;
+    trLastResult=null;
+    renderTranslationSession();
+  }
+}
+
+function renderTranslationSession(savedDraft=""){
+  if(!trSession.length && !trDone){
+    const modeVal=document.getElementById("trModeSelect")?.value||"mix";
+    if(modeVal!=="retry"){startTranslationSession();return;}
+  }
+
+  const st=getTrStatus();
+  const passCount=Object.values(st).filter(v=>v==="pass").length;
+  const pill=document.getElementById("trProgressPill");
+  if(pill) pill.textContent=`${passCount} / ${translationBank.length} câu đạt`;
+
+  const area=document.getElementById("examArea");
+  if(!area) return;
+
+  if(!trSession.length){
+    area.innerHTML=`<div class="quiz-question" style="text-align:center">
+      <p class="muted" style="margin:0">Bạn chưa có câu nào đang đánh dấu “Cần luyện lại”.</p>
+      <button style="margin-top:12px" onclick="document.getElementById('trModeSelect').value='mix';startTranslationSession()">Luyện lượt 5 câu hỗn hợp</button>
+    </div>`;
+    return;
+  }
+
+  if(trDone){
+    const retryLeft=trSession.filter(q=>st[q.id]==="retry").length;
+    const passSession=trSession.filter(q=>st[q.id]==="pass").length;
+    area.innerHTML=`<div class="quiz-question" style="text-align:center">
+      <div style="font-size:36px">📝</div>
+      <h2 style="margin:6px">Hoàn thành lượt dịch: ${passSession} / ${trSession.length} câu đạt</h2>
+      <p class="muted">${retryLeft?`Có ${retryLeft} câu bạn đánh dấu “Cần luyện lại”.`:"Tuyệt vời! Bạn đã đạt toàn bộ 5 câu trong lượt này."}</p>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button onclick="startTranslationSession()">Luyện lượt 5 câu mới</button>
+        ${retryLeft?`<button class="danger" onclick="document.getElementById('trModeSelect').value='retry';startTranslationSession()">↻ Ôn lại ${retryLeft} câu vừa đánh dấu</button>`:""}
+      </div>
+    </div>`;
+    return;
+  }
+
+  const q=trSession[trIndex];
+  const curStatus=st[q.id];
+  const statusBadge=curStatus==="pass"
+    ? `<span class="pill" style="background:#edfaf4;color:#116b49">Đã đạt ✓</span>`
+    : curStatus==="retry"
+      ? `<span class="pill" style="background:#fff0f0;color:var(--red)">Cần luyện lại ↻</span>`
+      : `<span class="pill">Câu mới</span>`;
+
+  let resultHtml="";
+  if(trChecked && trLastResult){
+    const okCount=trLastResult.filter(r=>r.ok).length;
+    const warns=trLastResult.filter(r=>r.warned && r.check.warnMsg);
+    resultHtml=`
+      <div style="margin-top:14px">
+        <div class="sub"><b>Kết quả tự kiểm tra từ khóa:</b> khớp ${okCount} / ${trLastResult.length} tiêu chí cốt lõi</div>
+        <div class="tr-checklist">
+          ${trLastResult.map(r=>`
+            <div class="tr-check ${r.ok?"ok":"miss"}">
+              <span>${r.ok?"✓":"✕"} ${esc(r.check.label)}</span>
+              <small>${r.ok?`Khớp: “${esc(r.matched)}”`:`Gợi ý: ${esc(r.check.accept.slice(0,2).join(" / "))}`}</small>
+            </div>
+          `).join("")}
+        </div>
+        ${warns.map(w=>`<div class="tr-warn">⚠ ${esc(w.check.warnMsg)}</div>`).join("")}
+        <div class="tr-box">
+          <b>Bản dịch chuẩn tham khảo</b>
+          <div>${esc(q.reference)}</div>
+        </div>
+        <div class="tr-box">
+          <b>Lưu ý bẫy dịch & ngữ pháp</b>
+          <div class="sub" style="color:var(--ink)">${esc(q.trapNote)}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <span class="sub">Tự đánh giá câu này để lưu tiến độ:</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="danger" onclick="markTranslation('retry')">↻ Cần luyện lại</button>
+            <button onclick="markTranslation('pass')">✓ Đạt · Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  area.innerHTML=`
+    <div class="sub">Câu ${trIndex+1} / ${trSession.length}</div>
+    <div class="progress"><span style="width:${trIndex/trSession.length*100}%"></span></div>
+    <div class="tr-meta">
+      <div class="tr-badges">
+        <span class="tr-dir ${q.dir==="vi-en"?"vien":""}">${q.dir==="en-vi"?"Anh → Việt":"Việt → Anh"}</span>
+        <span class="pill">${esc(q.topic)}</span>
+      </div>
+      ${statusBadge}
+    </div>
+    <div class="quiz-question" style="margin-top:8px">${esc(q.source)}</div>
+    <textarea id="trInput" rows="4" ${trChecked?"disabled":""} placeholder="${q.dir==="en-vi"?"Nhập bản dịch tiếng Việt đầy đủ...":"Nhập bản dịch tiếng Anh đầy đủ..."}">${esc(savedDraft)}</textarea>
+    ${trChecked?"":`<div style="margin-top:12px"><button onclick="checkTranslation()">Kiểm tra từ khóa & cấu trúc</button></div>`}
+    ${resultHtml}
+  `;
+
+  if(!trChecked){
+    const inp=document.getElementById("trInput");
+    if(inp) inp.focus();
+  }
+}
+
+const translationBank=[
+  {
+    id:"tr1",dir:"en-vi",topic:"CISG · Modal Shall",
+    source:"The seller shall deliver the goods in conformity with the quantity, quality, and description required by the contract.",
+    reference:"Người bán phải (có nghĩa vụ) giao hàng hóa phù hợp với số lượng, chất lượng và mô tả theo yêu cầu của hợp đồng.",
+    trapNote:"Trong hợp đồng và CISG, 'shall' diễn đạt nghĩa vụ bắt buộc ('phải / có nghĩa vụ'), không dịch là 'sẽ'. Cụm 'in conformity with' dịch là 'phù hợp với'.",
+    checks:[
+      {label:"Modal 'shall' → phải / có nghĩa vụ",accept:["phải","có nghĩa vụ","bắt buộc"],warn:["sẽ"],warnMsg:"Bạn đang dùng từ 'sẽ' — với modal 'shall' trong hợp đồng, cần dịch là 'phải' hoặc 'có nghĩa vụ'."},
+      {label:"Cụm 'in conformity with' → phù hợp với",accept:["phù hợp với","tuân thủ","đúng với"]},
+      {label:"Thuật ngữ số lượng, chất lượng, mô tả",accept:["số lượng"]}
+    ]
+  },
+  {
+    id:"tr2",dir:"en-vi",topic:"CISG · Only if & Avoidance",
+    source:"The buyer may declare the contract avoided only if the seller's failure to perform amounts to a fundamental breach.",
+    reference:"Bên mua có quyền (có thể) tuyên bố hủy bỏ hợp đồng chỉ khi việc không thực hiện nghĩa vụ của bên bán cấu thành một vi phạm cơ bản.",
+    trapNote:"'May' diễn đạt quyền/sự tùy nghi ('có quyền / có thể'). 'Only if' ('chỉ khi') nhấn mạnh điều kiện bắt buộc để được tuyên bố hủy bỏ hợp đồng ('declare the contract avoided').",
+    checks:[
+      {label:"Modal 'may' → có quyền / có thể",accept:["có quyền","có thể"]},
+      {label:"Cụm điều kiện 'only if' → chỉ khi",accept:["chỉ khi"]},
+      {label:"'declare the contract avoided' → tuyên bố hủy bỏ hợp đồng",accept:["tuyên bố hủy","hủy bỏ hợp đồng","hủy hợp đồng"]},
+      {label:"Thuật ngữ 'fundamental breach' → vi phạm cơ bản",accept:["vi phạm cơ bản"]}
+    ]
+  },
+  {
+    id:"tr3",dir:"en-vi",topic:"CISG · Must & Reasonable Time",
+    source:"The buyer must give notice to the seller specifying the nature of the lack of conformity within a reasonable time after discovery.",
+    reference:"Bên mua bắt buộc phải thông báo cho bên bán, nêu rõ bản chất của sự không phù hợp trong một thời hạn hợp lý kể từ khi phát hiện.",
+    trapNote:"'Must' chỉ thủ tục/thời hạn bắt buộc theo Điều 39 CISG. 'Within a reasonable time' phải dịch rõ là 'trong (một) thời hạn/thời gian hợp lý', tránh dịch chung chung thành 'nhanh chóng'.",
+    checks:[
+      {label:"Modal 'must' → phải / bắt buộc",accept:["phải","bắt buộc"]},
+      {label:"'lack of conformity' → sự không phù hợp",accept:["không phù hợp"]},
+      {label:"'within a reasonable time' → trong thời hạn hợp lý",accept:["thời hạn hợp lý","thời gian hợp lý"]}
+    ]
+  },
+  {
+    id:"tr4",dir:"en-vi",topic:"CISG Art. 79 · To the extent that",
+    source:"A party is not liable for a failure to perform to the extent that the failure was caused by an impediment beyond its reasonable control.",
+    reference:"Một bên không phải chịu trách nhiệm đối với việc không thực hiện nghĩa vụ trong phạm vi mà việc đó do một trở ngại vượt quá khả năng kiểm soát hợp lý của mình gây ra.",
+    trapNote:"Cụm giới hạn 'to the extent that' dịch là 'trong phạm vi mà'. 'Impediment' theo Điều 79 CISG dịch chuẩn là 'trở ngại' (hoặc 'trở ngại khách quan').",
+    checks:[
+      {label:"Cụm giới hạn 'to the extent that' → trong phạm vi",accept:["trong phạm vi"]},
+      {label:"Thuật ngữ 'impediment' → trở ngại",accept:["trở ngại"]},
+      {label:"'beyond ... reasonable control' → vượt quá/ngoài tầm kiểm soát",accept:["vượt quá","ngoài khả năng kiểm soát","ngoài tầm kiểm soát"]}
+    ]
+  },
+  {
+    id:"tr5",dir:"en-vi",topic:"Arbitration · Dummy 'It' & Noun Clause",
+    source:"It remains uncertain whether a national court will enforce an award that was set aside at the arbitral seat.",
+    reference:"Việc liệu một tòa án quốc gia có cho thi hành một phán quyết đã bị hủy tại địa điểm trọng tài hay không vẫn chưa chắc chắn.",
+    trapNote:"Cấu trúc chủ ngữ giả 'It remains uncertain whether...' nên đưa mệnh đề 'whether...' lên đầu ('Việc liệu ... có ... hay không vẫn chưa chắc chắn'). 'Set aside' dịch là 'hủy bỏ'.",
+    checks:[
+      {label:"Cấu trúc 'It remains uncertain whether...' → chưa chắc chắn",accept:["chưa chắc chắn","không chắc chắn","vẫn còn bỏ ngỏ"]},
+      {label:"'enforce an award' → thi hành / cho thi hành phán quyết",accept:["thi hành"]},
+      {label:"'set aside' → bị hủy / hủy bỏ",accept:["bị hủy","hủy bỏ","hủy"]},
+      {label:"'arbitral seat' → địa điểm / trụ sở trọng tài",accept:["địa điểm trọng tài","trụ sở trọng tài","trụ sở pháp lý"]}
+    ]
+  },
+  {
+    id:"tr6",dir:"en-vi",topic:"Mediation · Shall & Shall not",
+    source:"Mediation sessions shall be conducted in confidence, and the mediator shall not impose a binding settlement on the parties.",
+    reference:"Các phiên hòa giải phải được tiến hành bảo mật, và hòa giải viên không được áp đặt một thỏa thuận giải quyết có tính ràng buộc lên các bên.",
+    trapNote:"Chú ý cặp Modal đối lập: 'shall' (nghĩa vụ bắt buộc: phải) và 'shall not' (cấm đoán: không được). 'In confidence' dịch là 'bảo mật / kín'.",
+    checks:[
+      {label:"Modal 'shall' → phải",accept:["phải","có nghĩa vụ"]},
+      {label:"Modal phủ định 'shall not' → không được",accept:["không được","bị cấm"]},
+      {label:"'in confidence' → bảo mật / kín",accept:["bảo mật","bí mật","kín"]},
+      {label:"'impose' → áp đặt",accept:["áp đặt"]}
+    ]
+  },
+  {
+    id:"tr7",dir:"en-vi",topic:"UCP 600 · Provided that & On their face",
+    source:"The issuing bank shall honor a complying presentation within five banking days, provided that the documents conform on their face.",
+    reference:"Ngân hàng phát hành phải thanh toán cho xuất trình phù hợp trong vòng năm ngày làm việc ngân hàng, với điều kiện là các chứng từ phù hợp trên bề mặt.",
+    trapNote:"'Provided that' dịch chuẩn là 'với điều kiện là'. 'On their face' là thuật ngữ UCP 600 chỉ việc kiểm tra 'trên bề mặt chứng từ / hình thức bên ngoài'.",
+    checks:[
+      {label:"Modal 'shall' → phải / có nghĩa vụ",accept:["phải","có nghĩa vụ"],warn:["sẽ"],warnMsg:"Không nên dịch 'shall' là 'sẽ' — ngân hàng phát hành có nghĩa vụ pháp lý bắt buộc phải thanh toán."},
+      {label:"'provided that' → với điều kiện là",accept:["với điều kiện"]},
+      {label:"'five banking days' → 5 ngày làm việc ngân hàng",accept:["5 ngày làm việc","năm ngày làm việc"]},
+      {label:"'on their face' → trên bề mặt / hình thức bên ngoài",accept:["trên bề mặt","bề mặt","hình thức bên ngoài"]}
+    ]
+  },
+  {
+    id:"tr8",dir:"en-vi",topic:"Incoterms 2020 · Dummy 'It' Undisputed",
+    source:"It is undisputed that under CIP Incoterms 2020, risk passes to the buyer at the point of delivery to the first carrier.",
+    reference:"Không ai tranh cãi rằng theo điều kiện CIP Incoterms 2020, rủi ro chuyển sang bên mua tại điểm giao hàng cho người vận chuyển đầu tiên.",
+    trapNote:"Cấu trúc 'It is undisputed that...' dịch là 'Không ai tranh cãi rằng / Điều hiển nhiên là...'. Lưu ý dưới CIP, rủi ro chuyển tại điểm giao hàng, không phải điểm đích.",
+    checks:[
+      {label:"Cấu trúc 'It is undisputed that' → không ai tranh cãi rằng",accept:["không ai tranh cãi","không thể tranh cãi","không có tranh cãi","hiển nhiên"]},
+      {label:"'risk passes' → rủi ro chuyển / chuyển giao rủi ro",accept:["rủi ro chuyển","chuyển giao rủi ro","rủi ro được chuyển"]},
+      {label:"'at the point of delivery' → tại điểm giao hàng",accept:["tại điểm giao hàng","tại nơi giao hàng","điểm giao hàng"]}
+    ]
+  },
+  {
+    id:"tr9",dir:"vi-en",topic:"CISG · Unless & Derogate from",
+    source:"Công ước CISG được áp dụng tự động trừ trường hợp các bên có thỏa thuận rõ ràng nhằm không áp dụng hoặc thay đổi quy định của Công ước.",
+    reference:"The CISG applies automatically unless the parties expressly agree to derogate from or exclude its provisions.",
+    trapNote:"'Trừ trường hợp' dịch bằng 'unless' hoặc 'except where'. 'Không áp dụng / thay đổi quy định' dùng đúng thuật ngữ CISG là 'derogate from'.",
+    checks:[
+      {label:"Cụm điều kiện 'unless / except where'",accept:["unless","except where"]},
+      {label:"Thuật ngữ 'derogate from'",accept:["derogate from"]},
+      {label:"'applies automatically'",accept:["applies automatically","automatically applies"]}
+    ]
+  },
+  {
+    id:"tr10",dir:"vi-en",topic:"CISG · Mitigate & Provided that",
+    source:"Bên bị vi phạm phải thực hiện các biện pháp hợp lý để hạn chế tổn thất, với điều kiện là các chi phí đó không vượt quá mức hợp lý.",
+    reference:"The aggrieved party shall take reasonable measures to mitigate the loss, provided that such expenses are not unreasonable.",
+    trapNote:"'Bên bị vi phạm' là 'aggrieved party / injured party'. 'Phải' dùng 'shall / must'. 'Hạn chế tổn thất' dùng động từ 'mitigate'. 'Với điều kiện là' dùng 'provided that'.",
+    checks:[
+      {label:"Modal 'shall / must'",accept:["shall","must"]},
+      {label:"'aggrieved party / injured party'",accept:["aggrieved party","injured party","non-breaching party"]},
+      {label:"Động từ 'mitigate'",accept:["mitigate"]},
+      {label:"Cụm 'provided that'",accept:["provided that","on condition that"]}
+    ]
+  },
+  {
+    id:"tr11",dir:"vi-en",topic:"Arbitration · Competence-Competence & Whether",
+    source:"Theo nguyên tắc tự quyết định thẩm quyền, hội đồng trọng tài phải xác định liệu thỏa thuận trọng tài có vô hiệu hay không.",
+    reference:"Under the principle of competence-competence, the arbitral tribunal must determine whether the arbitration agreement is null and void.",
+    trapNote:"Chú ý mệnh đề danh từ 'must determine whether...' (xác định liệu ... hay không) và thuật ngữ 'null and void' (vô hiệu).",
+    checks:[
+      {label:"'competence-competence'",accept:["competence competence","competence-competence"]},
+      {label:"Cấu trúc 'must/shall determine whether'",accept:["determine whether","decide whether"]},
+      {label:"'arbitral tribunal'",accept:["arbitral tribunal","tribunal"]},
+      {label:"'null and void'",accept:["null and void","void","invalid"]}
+    ]
+  },
+  {
+    id:"tr12",dir:"vi-en",topic:"Arbitration · May & Set aside",
+    source:"Tòa án có thẩm quyền tại địa điểm trọng tài có thể hủy bỏ phán quyết nếu phát hiện các vi phạm thủ tục tố tụng nghiêm trọng.",
+    reference:"A competent court at the arbitral seat may set aside the award if serious procedural irregularities are found.",
+    trapNote:"'Có thể / có quyền' của Tòa án dùng 'may'. 'Địa điểm trọng tài' dùng 'arbitral seat / place of arbitration'. 'Hủy bỏ phán quyết' dùng 'set aside / annul'.",
+    checks:[
+      {label:"Modal 'may'",accept:["may"]},
+      {label:"'arbitral seat / place of arbitration'",accept:["arbitral seat","place of arbitration"]},
+      {label:"'set aside / annul'",accept:["set aside","annul"]},
+      {label:"'procedural irregularities'",accept:["procedural irregularities","procedural defects"]}
+    ]
+  },
+  {
+    id:"tr13",dir:"vi-en",topic:"UCP 600 · Shall not & Except where",
+    source:"Ngân hàng không được từ chối thanh toán dựa trên hợp đồng mua bán gốc, trừ trường hợp có bằng chứng lừa đảo rõ ràng.",
+    reference:"The bank shall not refuse payment based on the underlying sale contract, except where clear evidence of fraud exists.",
+    trapNote:"'Không được' (cấm đoán) phải dùng 'shall not' hoặc 'may not' / 'must not'. 'Trừ trường hợp' dịch là 'except where' hoặc 'unless'.",
+    checks:[
+      {label:"Modal cấm 'shall not / may not / must not'",accept:["shall not","may not","must not"]},
+      {label:"'except where / unless'",accept:["except where","unless"]},
+      {label:"'underlying ... contract'",accept:["underlying contract","underlying sale contract","underlying sales contract"]},
+      {label:"'fraud'",accept:["fraud"]}
+    ]
+  },
+  {
+    id:"tr14",dir:"vi-en",topic:"CISG · In conjunction with & Without undue delay",
+    source:"Yêu cầu sửa chữa hàng hóa phải được đưa ra đồng thời với thông báo về sự không phù hợp mà không được chậm trễ bất hợp lý.",
+    reference:"A request for repair must be made in conjunction with the notice of lack of conformity without undue delay.",
+    trapNote:"Đây là câu luyện 2 cụm giới từ kinh điển Điều 46(3) CISG: 'in conjunction with' (đồng thời với) và 'without undue delay' (không chậm trễ bất hợp lý).",
+    checks:[
+      {label:"Modal 'must / shall'",accept:["must","shall"]},
+      {label:"'request for repair'",accept:["request for repair"]},
+      {label:"Giới từ 'in conjunction with'",accept:["in conjunction with"]},
+      {label:"Giới từ 'without undue delay'",accept:["without undue delay"]}
+    ]
+  },
+  {
+    id:"tr15",dir:"vi-en",topic:"CPC 2015 · Fundamental Principles",
+    source:"Tòa án Việt Nam có quyền từ chối công nhận và cho thi hành phán quyết trọng tài nước ngoài nếu phán quyết đó trái với các nguyên tắc cơ bản của pháp luật Việt Nam.",
+    reference:"Vietnamese courts may refuse recognition and enforcement of a foreign arbitral award if it contradicts the fundamental principles of Vietnamese law.",
+    trapNote:"'Có quyền' dùng 'may'. 'Công nhận và cho thi hành' dùng đúng cụm 'recognition and enforcement'. 'Nguyên tắc cơ bản của pháp luật Việt Nam' là 'fundamental principles of Vietnamese law'.",
+    checks:[
+      {label:"Modal 'may / entitled to'",accept:["may","entitled to","have the right to"]},
+      {label:"'recognition and enforcement'",accept:["recognition and enforcement"]},
+      {label:"'fundamental principles of Vietnamese law'",accept:["fundamental principles of vietnamese law"]}
+    ]
+  }
+];
+
+let trSession=[],trIndex=0,trChecked=false,trDone=false,trLastResult=null;
+
+function getTrStatus(){
+  if(!db.translationStatus) db.translationStatus={};
+  return db.translationStatus;
+}
+
+function normTr(s){
+  return String(s||"")
+    .toLowerCase()
+    .replace(/[.,:;!?'"“”‘’()]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function startTranslationSession(){
+  const modeVal=document.getElementById("trModeSelect")?.value||"mix";
+  const st=getTrStatus();
+  let pool=translationBank.slice();
+  if(modeVal==="en-vi") pool=pool.filter(q=>q.dir==="en-vi");
+  else if(modeVal==="vi-en") pool=pool.filter(q=>q.dir==="vi-en");
+  else if(modeVal==="retry") pool=pool.filter(q=>st[q.id]==="retry");
+
+  // Ưu tiên các câu đang đánh dấu Cần luyện lại -> chưa làm -> đã đạt
+  const retry=shuffle(pool.filter(q=>st[q.id]==="retry"));
+  const fresh=shuffle(pool.filter(q=>!st[q.id]));
+  const passed=shuffle(pool.filter(q=>st[q.id]==="pass"));
+  trSession=[...retry,...fresh,...passed].slice(0,5);
+  trIndex=0;
+  trChecked=false;
+  trDone=false;
+  trLastResult=null;
+  renderTranslationSession();
+}
+
+function checkTranslation(){
+  if(trChecked||!trSession.length) return;
+  const inp=document.getElementById("trInput");
+  if(!inp) return;
+  const raw=inp.value.trim();
+  if(!raw){alert("Hãy nhập bản dịch của bạn trước khi kiểm tra.");return;}
+
+  const q=trSession[trIndex];
+  const norm=normTr(raw);
+  const results=q.checks.map(c=>{
+    const matched=c.accept.find(k=>norm.includes(normTr(k)));
+    const warned=!matched && c.warn ? c.warn.find(w=>norm.includes(normTr(w))) : null;
+    return {check:c,ok:!!matched,matched,warned};
+  });
+
+  trChecked=true;
+  trLastResult=results;
+  renderTranslationSession(raw);
+}
+
+function markTranslation(status){
+  if(!trSession.length) return;
+  const q=trSession[trIndex];
+  getTrStatus()[q.id]=status;
+  save();
+  if(trIndex>=trSession.length-1){
+    trDone=true;
+    renderTranslationSession();
+  }else{
+    trIndex++;
+    trChecked=false;
+    trLastResult=null;
+    renderTranslationSession();
+  }
+}
+
+function renderTranslationSession(savedDraft=""){
+  if(!trSession.length && !trDone){
+    const modeVal=document.getElementById("trModeSelect")?.value||"mix";
+    if(modeVal!=="retry"){startTranslationSession();return;}
+  }
+
+  const st=getTrStatus();
+  const passCount=Object.values(st).filter(v=>v==="pass").length;
+  const pill=document.getElementById("trProgressPill");
+  if(pill) pill.textContent=`${passCount} / ${translationBank.length} câu đạt`;
+
+  const area=document.getElementById("examArea");
+  if(!area) return;
+
+  if(!trSession.length){
+    area.innerHTML=`<div class="quiz-question" style="text-align:center">
+      <p class="muted" style="margin:0">Bạn chưa có câu nào đang đánh dấu “Cần luyện lại”.</p>
+      <button style="margin-top:12px" onclick="document.getElementById('trModeSelect').value='mix';startTranslationSession()">Luyện lượt 5 câu hỗn hợp</button>
+    </div>`;
+    return;
+  }
+
+  if(trDone){
+    const retryLeft=trSession.filter(q=>st[q.id]==="retry").length;
+    const passSession=trSession.filter(q=>st[q.id]==="pass").length;
+    area.innerHTML=`<div class="quiz-question" style="text-align:center">
+      <div style="font-size:36px">📝</div>
+      <h2 style="margin:6px">Hoàn thành lượt dịch: ${passSession} / ${trSession.length} câu đạt</h2>
+      <p class="muted">${retryLeft?`Có ${retryLeft} câu bạn đánh dấu “Cần luyện lại”.`:"Tuyệt vời! Bạn đã đạt toàn bộ 5 câu trong lượt này."}</p>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button onclick="startTranslationSession()">Luyện lượt 5 câu mới</button>
+        ${retryLeft?`<button class="danger" onclick="document.getElementById('trModeSelect').value='retry';startTranslationSession()">↻ Ôn lại ${retryLeft} câu vừa đánh dấu</button>`:""}
+      </div>
+    </div>`;
+    return;
+  }
+
+  const q=trSession[trIndex];
+  const curStatus=st[q.id];
+  const statusBadge=curStatus==="pass"
+    ? `<span class="pill" style="background:#edfaf4;color:#116b49">Đã đạt ✓</span>`
+    : curStatus==="retry"
+      ? `<span class="pill" style="background:#fff0f0;color:var(--red)">Cần luyện lại ↻</span>`
+      : `<span class="pill">Câu mới</span>`;
+
+  let resultHtml="";
+  if(trChecked && trLastResult){
+    const okCount=trLastResult.filter(r=>r.ok).length;
+    const warns=trLastResult.filter(r=>r.warned && r.check.warnMsg);
+    resultHtml=`
+      <div style="margin-top:14px">
+        <div class="sub"><b>Kết quả tự kiểm tra từ khóa:</b> khớp ${okCount} / ${trLastResult.length} tiêu chí cốt lõi</div>
+        <div class="tr-checklist">
+          ${trLastResult.map(r=>`
+            <div class="tr-check ${r.ok?"ok":"miss"}">
+              <span>${r.ok?"✓":"✕"} ${esc(r.check.label)}</span>
+              <small>${r.ok?`Khớp: “${esc(r.matched)}”`:`Gợi ý: ${esc(r.check.accept.slice(0,2).join(" / "))}`}</small>
+            </div>
+          `).join("")}
+        </div>
+        ${warns.map(w=>`<div class="tr-warn">⚠ ${esc(w.check.warnMsg)}</div>`).join("")}
+        <div class="tr-box">
+          <b>Bản dịch chuẩn tham khảo</b>
+          <div>${esc(q.reference)}</div>
+        </div>
+        <div class="tr-box">
+          <b>Lưu ý bẫy dịch & ngữ pháp</b>
+          <div class="sub" style="color:var(--ink)">${esc(q.trapNote)}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <span class="sub">Tự đánh giá câu này để lưu tiến độ:</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="danger" onclick="markTranslation('retry')">↻ Cần luyện lại</button>
+            <button onclick="markTranslation('pass')">✓ Đạt · Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  area.innerHTML=`
+    <div class="sub">Câu ${trIndex+1} / ${trSession.length}</div>
+    <div class="progress"><span style="width:${trIndex/trSession.length*100}%"></span></div>
+    <div class="tr-meta">
+      <div class="tr-badges">
+        <span class="tr-dir ${q.dir==="vi-en"?"vien":""}">${q.dir==="en-vi"?"Anh → Việt":"Việt → Anh"}</span>
+        <span class="pill">${esc(q.topic)}</span>
+      </div>
+      ${statusBadge}
+    </div>
+    <div class="quiz-question" style="margin-top:8px">${esc(q.source)}</div>
+    <textarea id="trInput" rows="4" ${trChecked?"disabled":""} placeholder="${q.dir==="en-vi"?"Nhập bản dịch tiếng Việt đầy đủ...":"Nhập bản dịch tiếng Anh đầy đủ..."}">${esc(savedDraft)}</textarea>
+    ${trChecked?"":`<div style="margin-top:12px"><button onclick="checkTranslation()">Kiểm tra từ khóa & cấu trúc</button></div>`}
+    ${resultHtml}
+  `;
+
+  if(!trChecked){
+    const inp=document.getElementById("trInput");
+    if(inp) inp.focus();
+  }
+}
+
 applyTheme(localStorage.getItem("legalEnglishTheme")||"light");renderGroups();buildDeck();renderManage();startGame();renderStreakAndStats();
 </script>
 </body>
