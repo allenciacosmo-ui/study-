@@ -348,6 +348,17 @@ const group3Part2Extra = [
   ["Emergency Arbitrator (np)", "Trọng tài viên khẩn cấp", "Urgent sole arbitrator", "", "An emergency arbitrator may be appointed before the main tribunal is formally constituted.", "A mechanism under modern institutional rules (VIAC, SIAC, ICC) allowing rapid appointment of an arbitrator within 24–48 hours to grant interim relief."]
 ];
 
+const group3Part1Extra = [
+  ["Alternative Dispute Resolution (ADR) (np)", "Các phương thức giải quyết tranh chấp thay thế (Ngoài Tòa án)", "Out-of-court dispute settlement", "Judicial litigation", "ADR techniques such as mediation and arbitration offer greater flexibility and confidentiality.", "An umbrella term covering out-of-court dispute resolution mechanisms such as negotiation, mediation, arbitration, and expert determination."],
+  ["Interest-based vs. Rights-based Approach (np)", "Tiếp cận dựa trên lợi ích so với Tiếp cận dựa trên quyền pháp lý", "Value-created vs. Rule-applied resolution", "", "Mediation adopts an interest-based approach, whereas arbitration relies on a rights-based determination.", "A core distinction: mediation focuses on mutual commercial interests, whereas litigation and arbitration adjudicate legal rights and rules."],
+  ["Joint Sessions vs. Private Sessions (Caucus) (np)", "Các phiên họp hòa giải chung so với Phiên họp hòa giải riêng (Phiên họp kín)", "Open meetings vs. Private caucuses", "", "The mediator may hold joint mediation sessions or private caucuses with each party.", "Under VMC Mediation Rules (Article 6), a mediator may meet parties jointly or privately in separate caucuses to explore candid positions confidentially."],
+  ["Conciliatory Outcome (np)", "Kết quả hòa giải / Giải pháp thiện chí giữ quan hệ", "Amicable resolution; Harmonious settlement", "Adversarial outcome", "Mediation is preferred when commercial parties wish to achieve a conciliatory outcome.", "A primary goal of mediation: achieving an amicable solution that preserves long-term business relationships rather than creating adversarial confrontation."],
+  ["Court Costs / Financial Penalties for Refusal to Mediate (np)", "Án phí phạt do từ chối tham gia hòa giải bất hợp lý", "Adverse cost order; Financial sanctions", "", "In some jurisdictions, a party unreasonably refusing to mediate may face severe court costs penalties.", "Under English and Hong Kong case law, courts may impose adverse cost orders even on a winning party that unreasonably refused to mediate."],
+  ["Expert Determination & Med-Arb (np)", "Trưng cầu giám định chuyên gia & Mô hình kết hợp Hòa giải - Trọng tài", "Independent expert valuation & Hybrid ADR procedure", "", "Complex technical disputes often utilize expert determination or a med-arb structure.", "Specialized ADR mechanisms: expert determination for technical valuation and Med-Arb, which begins with mediation and shifts to binding arbitration if mediation fails."],
+  ["Speedy Settlement of Dispute (np)", "Giải quyết tranh chấp nhanh chóng / Cấp tốc", "Expedited resolution; Swift dispute settlement", "", "The mediator shall conduct proceedings considering the need for a speedy settlement of the dispute.", "A standard principle in VMC/VIAC rules emphasizing time- and cost-efficient dispute resolution compared to lengthy court litigation."],
+  ["Non-binding Proposal (np)", "Đề xuất giải pháp không có giá trị bắt buộc", "Non-binding recommendation; Advisory suggestion", "", "The mediator may make non-binding proposals for settlement at any stage.", "A settlement option suggested by a mediator that has no binding force unless both parties voluntarily agree and sign it."]
+];
+
 (function upgradeExisting(){
   if(!db.groups.some(g=>g.id==="g2")){
     db.groups.push({id:"g2",name:"Nhóm 2",parts:["Part 4","Part 5","Part 6"]});
@@ -475,6 +486,24 @@ const group3Part2Extra = [
       id:"g3p2w"+i,
       group:"g3",
       part:"Part 2",
+      term:x[0],
+      meaning:x[1],
+      syn:x[2],
+      ant:x[3],
+      example:x[4],
+      definition:x[5],
+      rating:null
+    });
+  });
+
+  group3Part1Extra.forEach((x,i)=>{
+    if(existing.has(x[0].toLowerCase())) return;
+    existing.add(x[0].toLowerCase());
+
+    db.words.push({
+      id:"g3p1w"+i,
+      group:"g3",
+      part:"Part 1",
       term:x[0],
       meaning:x[1],
       syn:x[2],
