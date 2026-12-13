@@ -261,6 +261,24 @@ function applyTheme(theme){document.body.dataset.theme=theme;localStorage.setIte
 function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark");}
 
 
+const group1Part1Extra = [
+  ["Legal Framework (np)", "Khung pháp lý", "Regulatory framework; Legal system", "", "The CISG establishes a uniform legal framework for international sale of goods.", "An overarching system of rules and laws providing the legal structure for a specific area of transactions."],
+  ["Choice of Law Clause (np)", "Điều khoản chọn luật áp dụng", "Governing law clause; Proper law clause", "", "The parties included a choice of law clause designating English law.", "A contractual clause expressing the parties' agreement to designate the legal system governing their contract."],
+  ["Purview (n)", "Thẩm quyền điều chỉnh / Phạm vi áp dụng", "Scope; Extent; Jurisdiction", "", "Matters regarding contract validity fall outside the purview of the CISG.", "The scope or range of application of a convention or statute; under Article 4, validity and property fall outside the CISG's purview."],
+  ["Validity (n)", "Hiệu lực pháp lý của hợp đồng", "Legal effectiveness; Enforceability", "Invalidity; Nullity", "Domestic law governs questions regarding the validity of the contract.", "The state of being legally binding and enforceable; excluded from the CISG and left to domestic law."],
+  ["External Evidence (np)", "Chứng cứ bên ngoài hợp đồng", "Extrinsic evidence; Parol evidence", "", "Article 8 CISG permits external evidence to interpret the intent of the parties.", "Documents, negotiations, correspondence, or witness statements outside the formal written contract; permitted under Article 8 CISG."],
+  ["Trade Usages (np)", "Tập quán thương mại", "Commercial customs; Course of dealing", "", "Under Article 9, parties are bound by any trade usages to which they have agreed.", "Commercial practices and customs widely and regularly observed in a particular international trade sector (Article 9 CISG)."],
+  ["Lodge a Declaration (vp)", "Đưa ra tuyên bố / Bảo lưu", "Make a reservation; Submit a declaration", "", "Vietnam lodged a declaration under Article 96 regarding written contract form.", "A formal procedure by which a Contracting State declares that it will not apply or will modify certain provisions of a Convention."],
+  ["Consumer Sales / Personal, Family or Household Use (np)", "Mua bán hàng hóa tiêu dùng / Phục vụ mục đích cá nhân, gia đình hoặc sinh hoạt", "Private consumption", "Commercial sales", "Under Article 2(a), the CISG excludes consumer sales for personal, family or household use.", "Transactions excluded from the CISG under Article 2(a), as the Convention applies to B2B rather than B2C sales."],
+  ["Effect on the Property in the Goods Sold (np)", "Hiệu lực đối với quyền sở hữu hàng hóa được bán", "Passing of property; Passing of ownership", "", "Matters regarding the effect of the contract on the property in the goods fall outside the CISG.", "The transfer of ownership in sold goods, which is excluded under Article 4(b) CISG and governed by domestic law."],
+  ["Good Faith (np)", "Nguyên tắc thiện chí", "Bona fides; Honesty in fact", "Bad faith; Mala fides", "Article 7(1) mandates the observance of good faith in international trade.", "A general interpretive principle under Article 7(1) CISG promoting cooperation and honest conduct in cross-border trade."],
+  ["Sanctity of Contract (np)", "Nguyên tắc tôn trọng hiệu lực ràng buộc của hợp đồng", "Binding nature of contract; Pacta sunt servanda", "", "The principle of sanctity of contract discourages the easily declared avoidance of agreements.", "The legal principle limiting contract termination and preserving transactions unless a fundamental breach occurs."],
+  ["Uniform Law / Uniform Regime (np)", "Hệ thống luật thống nhất / Quy chế pháp lý thống nhất", "Harmonized law; Standardized rules", "Divergent national laws", "The CISG establishes a uniform regime to increase legal certainty.", "A single, standardized legal regime replacing conflicting national laws to enhance legal certainty."],
+  ["Opt-out Clause / Exclude the CISG (np/vp)", "Điều khoản loại trừ áp dụng CISG", "Derogation clause; Contracting out", "", "Parties may include an opt-out clause to exclude the application of the CISG.", "A clause exercising party autonomy under Article 6 CISG to exclude the Convention in whole or in part."],
+  ["Default Provisions / Default Rules (np)", "Các quy định mặc định / Luật bổ khuyết", "Gap-fillers; Default regime", "", "The CISG serves as default provisions that apply automatically unless excluded.", "Legal rules that apply automatically to govern a contract when the parties have not agreed otherwise."],
+  ["Transaction Costs (np)", "Chi phí giao dịch", "Commercial expenses; Legal overheads", "", "A uniform sales law contributes significantly to decreasing transaction costs.", "Costs incurred in negotiating contracts and researching foreign laws, which a uniform sales law helps reduce."]
+];
+
 (function upgradeExisting(){
   if(!db.groups.some(g=>g.id==="g2")){
     db.groups.push({id:"g2",name:"Nhóm 2",parts:["Part 4","Part 5","Part 6"]});
@@ -272,8 +290,27 @@ function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"
 
   const existing=new Set(db.words.map(w=>w.term.toLowerCase()));
 
+  group1Part1Extra.forEach((x,i)=>{
+    if(existing.has(x[0].toLowerCase())) return;
+    existing.add(x[0].toLowerCase());
+
+    db.words.push({
+      id:"g1p1w"+i,
+      group:"g1",
+      part:"Part 1",
+      term:x[0],
+      meaning:x[1],
+      syn:x[2],
+      ant:x[3],
+      example:x[4],
+      definition:x[5],
+      rating:null
+    });
+  });
+
   group3Words.forEach((x,i)=>{
     if(existing.has(x[0].toLowerCase())) return;
+    existing.add(x[0].toLowerCase());
 
     const part = i < 6 ? "Part 1"
       : i < 11 ? "Part 2"
