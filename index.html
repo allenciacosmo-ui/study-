@@ -131,8 +131,8 @@ body[data-theme="dark"] .secondary{background:#2b3850;color:#e0e8f5} body[data-t
 <section id="studyView" class="panel">
  <div class="panel-head"><div><h3>Chế độ học · Flashcards</h3><div class="sub" id="studySubtitle">Ôn từ vựng theo nhóm đã chọn</div></div><span class="pill" id="studyCounter">1 / 30</span></div>
  <div class="study-layout"><div>
-  <div class="flashcard" id="flashcard" onclick="flipCard()" tabindex="0" role="button" aria-label="Lật thẻ"><span class="hint">NHẤN ĐỂ LẬT ↻</span><div class="term" id="frontTerm"></div><div class="hidden" id="backContent"><div class="meaning" id="backMeaning"></div><div class="detail" id="synonyms"></div><div class="detail" id="antonyms"></div><div class="example" id="example"></div></div><div class="sub" id="tapHint">Nhấn vào thẻ để xem nghĩa, đồng/trái nghĩa và ví dụ</div></div>
-  <div class="controls"><div class="left"><button class="secondary" onclick="prevCard()">← Trước</button><button class="secondary" onclick="nextCard()">Tiếp →</button></div><div class="right"><button class="danger" onclick="rateCard(false)">× Chưa thuộc</button><button onclick="rateCard(true)">✓ Đã thuộc</button></div></div>
+  <div class="flashcard" id="flashcard" onclick="flipCard()" tabindex="0" role="button" aria-label="Lật thẻ"><span class="hint">SPACE LẬT · ← → ĐỔI THẺ · 1/2 ĐÁNH GIÁ · S NGHE</span><div class="term" id="frontTerm"></div><div class="hidden" id="backContent"><div class="meaning" id="backMeaning"></div><div class="detail" id="synonyms"></div><div class="detail" id="antonyms"></div><div class="example" id="example"></div></div><div class="sub" id="tapHint">Nhấn vào thẻ (hoặc Space) để xem nghĩa, đồng/trái nghĩa và ví dụ</div></div>
+  <div class="controls"><div class="left"><button class="secondary" onclick="prevCard()">← Trước</button><button class="secondary" onclick="nextCard()">Tiếp →</button><button class="ghost" onclick="speakCurrentCard()" title="Phím tắt: S">🔊 Nghe (S)</button></div><div class="right"><button class="danger" onclick="rateCard(false)" title="Phím tắt: 1">× Chưa thuộc (1)</button><button onclick="rateCard(true)" title="Phím tắt: 2">✓ Đã thuộc (2)</button></div></div>
  </div><aside class="sidebox"><h4>Tiến độ ôn tập</h4><div class="progress"><span id="studyProgress"></span></div><p id="progressText">0 / 30 từ đã đánh dấu đã thuộc</p><p>Thẻ được xáo trộn theo nhóm đang chọn. Bạn có thể lật thẻ, đánh dấu mức độ nhớ và quay lại bất cứ lúc nào.</p><button class="secondary" style="width:100%;margin-top:8px" onclick="shuffleCards()">Xáo trộn thẻ</button><button class="ghost" style="width:100%;margin-top:8px" onclick="resetRatings()">Xóa tiến độ nhóm này</button></aside></div>
 </section>
 <section id="statsView" class="panel hidden">
@@ -1483,7 +1483,58 @@ function refreshAll(){renderGroups();buildDeck();renderManage();renderStreakAndS
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="legal-english-vocabulary.json";a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.groups)||!Array.isArray(x.words))throw Error();db=x;save();selectedGroup="all";selectedPart="all";refreshAll();alert("Đã nhập dữ liệu.");}catch(err){alert("File JSON không đúng định dạng.");}};r.readAsText(f);e.target.value=""}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.addEventListener("keydown",e=>{if(view==="study"&&e.code==="Space"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();flipCard()}});
+function cleanSpeechText(term){
+  return String(term||"")
+    .replace(/\((?:[^)]*(?:\bn\b|\bnp\b|\bv\b|\bvp\b|\badj\b|\badv\b|\bprep\b|\bphrase\b|\bmodal\b|\bconj\b|\bstructure\b|\bparticiple\b)[^)]*)\)\s*$/i,"")
+    .replace(/\(([^)]*one's[^)]*)\)/gi,"$1")
+    .replace(/\s*\/\s*/g,", ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function speakCurrentCard(){
+  if(!deck.length) return;
+  const w=deck[cardIndex];
+  if(!w) return;
+  if(!("speechSynthesis" in window)){
+    alert("Trình duyệt này chưa hỗ trợ đọc phát âm.");
+    return;
+  }
+  const text=cleanSpeechText(w.term);
+  if(!text) return;
+  window.speechSynthesis.cancel();
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.lang="en-US";
+  utter.rate=0.95;
+  window.speechSynthesis.speak(utter);
+}
+
+document.addEventListener("keydown",e=>{
+  if(view!=="study") return;
+  const tag=document.activeElement?.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||document.activeElement?.isContentEditable) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+
+  if(e.code==="Space"){
+    e.preventDefault();
+    flipCard();
+  }else if(e.key==="ArrowLeft"){
+    e.preventDefault();
+    prevCard();
+  }else if(e.key==="ArrowRight"){
+    e.preventDefault();
+    nextCard();
+  }else if(e.key==="1"){
+    e.preventDefault();
+    rateCard(false);
+  }else if(e.key==="2"){
+    e.preventDefault();
+    rateCard(true);
+  }else if(e.key.toLowerCase()==="s"){
+    e.preventDefault();
+    speakCurrentCard();
+  }
+});
 
 const translationBank=[
   {
