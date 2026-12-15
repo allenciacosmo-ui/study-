@@ -16,7 +16,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:18px;ma
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-top:14px}.panel-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:18px}.panel-head h3{margin:0;font-size:18px}.sub{color:var(--muted);font-size:13px}.modebar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.modebar button{background:#f0f3f8;color:#5b6880;padding:9px 13px;font-size:13px}.modebar button.active{background:var(--blue2);color:var(--blue)}
 .study-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px}.flashcard{min-height:320px;border:1px solid #dce4f3;border-radius:20px;background:linear-gradient(145deg,#fbfcff,#f1f5ff);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;cursor:pointer;position:relative}.flashcard .hint{position:absolute;top:17px;right:18px;color:#8190aa;font-size:11px}.flashcard .term{font-size:clamp(23px,4vw,34px);font-weight:800;max-width:650px;line-height:1.25}.flashcard .meaning{font-size:23px;font-weight:750;color:var(--blue);margin-bottom:12px}.flashcard .detail{max-width:600px;color:#526078;margin:6px 0}.flashcard .example{font-style:italic;color:#4d5c72;margin-top:13px}.sidebox{background:#f7f9fc;border:1px solid var(--line);border-radius:15px;padding:15px}.sidebox h4{margin:0 0 8px}.sidebox p{font-size:13px;color:var(--muted);margin:6px 0}.progress{height:7px;background:#e9edf4;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--blue);width:0}.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}.controls .left,.controls .right{display:flex;gap:8px;flex-wrap:wrap}
 .quiz-question{font-size:20px;font-weight:750;line-height:1.4;background:#f6f8fc;border:1px solid var(--line);padding:22px;border-radius:15px;margin:15px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:left;min-height:54px;font-weight:550}.answer:hover{border-color:#9bb5f4;background:#f8faff}.answer.correct{border-color:#75c5a3;background:#edfaf4;color:#116b49}.answer.wrong{border-color:#e4a0a0;background:#fff1f1;color:#a83333}.feedback{padding:13px 15px;background:#f4f7fb;border-radius:12px;margin-top:13px}.feedback.good{background:#edfaf4;color:#116b49}.feedback.bad{background:#fff1f1;color:#a83333}
-input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink)}label{font-size:13px;font-weight:700;display:block;margin:12px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted{color:var(--muted)}.hidden{display:none!important}.list{display:grid;gap:8px;margin-top:12px}.wordrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.wordrow b{font-size:14px}.wordrow small{display:block;color:var(--muted)}.pill{font-size:11px;border-radius:30px;background:#eef2f8;padding:4px 8px;color:#64718a;white-space:nowrap}.notice{font-size:12px;color:var(--muted);margin-top:12px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink)}label{font-size:13px;font-weight:700;display:block;margin:12px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted{color:var(--muted)}.hidden{display:none!important}.list{display:grid;gap:8px;margin-top:12px}.wordrow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.wordrow-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:9px}.wordrow b{font-size:14px}.wordrow small{display:block;color:var(--muted)}.pill{font-size:11px;border-radius:30px;background:#eef2f8;padding:4px 8px;color:#64718a;white-space:nowrap}.notice{font-size:12px;color:var(--muted);margin-top:12px}
 .streak-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 15px;margin-bottom:16px}
 .streak-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .streak-badge{font-weight:800;color:var(--blue);font-size:14px}
@@ -220,16 +222,21 @@ body[data-theme="dark"] .secondary{background:#2b3850;color:#e0e8f5} body[data-t
  <div class="formgrid"><div><label for="newGroupName">Tên nhóm mới</label><input id="newGroupName" placeholder="Ví dụ: Nhóm 2"></div><div><label for="newParts">Các Part</label><input id="newParts" placeholder="Ví dụ: Part 4–Part 6"></div></div>
  <p class="notice">Tạo nhóm trước, sau đó thêm từng từ vào nhóm và Part tương ứng.</p><button onclick="createGroup()">＋ Tạo nhóm</button>
  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
- <h3 style="font-size:16px">Thêm từ vựng</h3>
+ <h3 style="font-size:16px" id="entryFormTitle">Thêm từ vựng</h3>
  <div class="formgrid"><div><label>Nhóm</label><select id="entryGroup"></select></div><div><label>Part</label><input id="entryPart" placeholder="Ví dụ: Part 4"></div></div>
  <label>Từ / cụm từ tiếng Anh</label><input id="entryTerm" placeholder="e.g. Burden of proof">
  <label>Nghĩa tiếng Việt</label><input id="entryMeaning" placeholder="Nghĩa tiếng Việt">
  <div class="formgrid"><div><label>Đồng nghĩa (cách nhau bằng dấu phẩy)</label><input id="entrySyn" placeholder="Synonym 1, Synonym 2"></div><div><label>Trái nghĩa (cách nhau bằng dấu phẩy)</label><input id="entryAnt" placeholder="Antonym 1, Antonym 2"></div></div>
  <label>Câu ví dụ tiếng Anh</label><input id="entryExample" placeholder="The party bears the burden of proof.">
  <label>Định nghĩa / gợi ý cho game (tiếng Anh)</label><input id="entryDefinition" placeholder="The obligation to prove a fact in legal proceedings.">
- <div style="margin-top:14px"><button onclick="addWord()">Lưu từ vựng</button> <button class="secondary" onclick="exportData()">Xuất dữ liệu JSON</button><button class="secondary" onclick="document.getElementById('importFile').click()">Nhập dữ liệu JSON</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)"></div>
+ <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button id="saveWordBtn" onclick="addWord()">Lưu từ vựng</button><button id="cancelEditBtn" class="ghost hidden" onclick="cancelEdit()">Hủy sửa</button><button class="secondary" onclick="exportData()">Xuất dữ liệu JSON</button><button class="secondary" onclick="document.getElementById('importFile').click()">Nhập dữ liệu JSON</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)"></div>
  <div class="notice">Lưu ý: dữ liệu được lưu cục bộ trong trình duyệt. Hãy xuất JSON để sao lưu hoặc chuyển sang máy khác.</div>
- <hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3 style="font-size:16px">Từ trong phạm vi đang chọn</h3><div class="list" id="wordList"></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+   <h3 style="font-size:16px;margin:0">Từ trong phạm vi đang chọn</h3>
+   <input id="manageSearch" style="max-width:300px" placeholder="Tìm nhanh từ hoặc nghĩa..." oninput="renderManage()">
+ </div>
+ <div class="list" id="wordList"></div>
 </section>
 <footer class="notice" style="text-align:center;margin-top:24px">Legal English Studio · Bản chạy độc lập, không cần internet.</footer>
 </div>
@@ -879,6 +886,15 @@ const group5Words = [
     });
   });
 
+  const seenIds=new Set();
+  const delIds=new Set(db.deletedIds||[]);
+  db.words=db.words.filter(w=>{
+    if(delIds.has(w.id)) return false;
+    if(seenIds.has(w.id)) return false;
+    seenIds.add(w.id);
+    return true;
+  });
+
   save();
 })();
 
@@ -1477,8 +1493,106 @@ function submitTextAnswer(){
 }
 function advanceGame(){if(gameIndex===gameQuestions.length-1){gameDone=true;renderGame()}else{gameIndex++;gameAnswered=false;renderGame()}}
 function createGroup(){let name=document.getElementById("newGroupName").value.trim(),parts=document.getElementById("newParts").value.split(/[;,]/).map(x=>x.trim()).filter(Boolean);if(!name){alert("Hãy nhập tên nhóm.");return}if(!parts.length){alert("Hãy nhập ít nhất một Part.");return}let id="g"+Date.now();db.groups.push({id,name,parts});save();document.getElementById("newGroupName").value="";document.getElementById("newParts").value="";selectedGroup=id;selectedPart="all";refreshAll();alert("Đã tạo "+name+". Bạn có thể thêm từ ở biểu mẫu bên dưới.");}
-function addWord(){let group=document.getElementById("entryGroup").value,part=document.getElementById("entryPart").value.trim(),term=document.getElementById("entryTerm").value.trim(),meaning=document.getElementById("entryMeaning").value.trim();if(!group||!term||!meaning){alert("Cần chọn nhóm và nhập từ tiếng Anh cùng nghĩa tiếng Việt.");return}let g=db.groups.find(x=>x.id===group);if(part&&!g.parts.includes(part)){g.parts.push(part)}db.words.push({id:"w_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),group,part:part||g.parts[0],term,meaning,syn:document.getElementById("entrySyn").value.trim(),ant:document.getElementById("entryAnt").value.trim(),example:document.getElementById("entryExample").value.trim(),definition:document.getElementById("entryDefinition").value.trim(),rating:null});save();["entryTerm","entryMeaning","entrySyn","entryAnt","entryExample","entryDefinition"].forEach(id=>document.getElementById(id).value="");refreshAll();alert("Đã lưu từ vựng.");}
-function renderManage(){let sel=document.getElementById("entryGroup");sel.innerHTML=db.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");let words=groupWords();document.getElementById("wordList").innerHTML=words.length?words.map(w=>`<div class="wordrow"><div><b>${esc(w.term)}</b><small>${esc(w.part)} · ${esc(w.meaning)}</small></div><span class="pill">${esc(db.groups.find(g=>g.id===w.group)?.name||"")}</span></div>`).join(""):'<p class="muted">Chưa có từ trong phạm vi này.</p>';}
+let editingWordId=null;
+
+function clearEntryForm(){
+  ["entryPart","entryTerm","entryMeaning","entrySyn","entryAnt","entryExample","entryDefinition"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value="";
+  });
+}
+
+function editWord(id){
+  const w=db.words.find(x=>x.id===id);
+  if(!w) return;
+  editingWordId=id;
+  document.getElementById("entryGroup").value=w.group;
+  document.getElementById("entryPart").value=w.part||"";
+  document.getElementById("entryTerm").value=w.term||"";
+  document.getElementById("entryMeaning").value=w.meaning||"";
+  document.getElementById("entrySyn").value=w.syn||"";
+  document.getElementById("entryAnt").value=w.ant||"";
+  document.getElementById("entryExample").value=w.example||"";
+  document.getElementById("entryDefinition").value=w.definition||"";
+  document.getElementById("entryFormTitle").textContent="Sửa từ vựng: "+w.term;
+  document.getElementById("saveWordBtn").textContent="Lưu thay đổi";
+  document.getElementById("cancelEditBtn").classList.remove("hidden");
+  document.getElementById("entryFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function cancelEdit(){
+  editingWordId=null;
+  clearEntryForm();
+  document.getElementById("entryFormTitle").textContent="Thêm từ vựng";
+  document.getElementById("saveWordBtn").textContent="Lưu từ vựng";
+  document.getElementById("cancelEditBtn").classList.add("hidden");
+}
+
+function deleteWord(id){
+  const w=db.words.find(x=>x.id===id);
+  if(!w) return;
+  if(!confirm(`Xóa từ "${w.term}" khỏi bộ từ vựng?`)) return;
+  db.words=db.words.filter(x=>x.id!==id);
+  if(!Array.isArray(db.deletedIds)) db.deletedIds=[];
+  if(!db.deletedIds.includes(id)) db.deletedIds.push(id);
+  if(editingWordId===id) cancelEdit();
+  save();
+  refreshAll();
+}
+
+function addWord(){
+  let group=document.getElementById("entryGroup").value,
+      part=document.getElementById("entryPart").value.trim(),
+      term=document.getElementById("entryTerm").value.trim(),
+      meaning=document.getElementById("entryMeaning").value.trim();
+  if(!group||!term||!meaning){alert("Cần chọn nhóm và nhập từ tiếng Anh cùng nghĩa tiếng Việt.");return}
+  let g=db.groups.find(x=>x.id===group);
+  if(part&&!g.parts.includes(part)){g.parts.push(part)}
+  const finalPart=part||g.parts[0];
+  const syn=document.getElementById("entrySyn").value.trim(),
+        ant=document.getElementById("entryAnt").value.trim(),
+        example=document.getElementById("entryExample").value.trim(),
+        definition=document.getElementById("entryDefinition").value.trim();
+
+  if(editingWordId){
+    const w=db.words.find(x=>x.id===editingWordId);
+    if(w){
+      w.group=group; w.part=finalPart; w.term=term; w.meaning=meaning;
+      w.syn=syn; w.ant=ant; w.example=example; w.definition=definition;
+    }
+    save();
+    cancelEdit();
+    refreshAll();
+    alert("Đã cập nhật từ vựng.");
+    return;
+  }
+
+  db.words.push({id:"w_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),group,part:finalPart,term,meaning,syn,ant,example,definition,rating:null});
+  save();
+  clearEntryForm();
+  refreshAll();
+  alert("Đã lưu từ vựng.");
+}
+
+function renderManage(){
+  let sel=document.getElementById("entryGroup");
+  const prevGroup=sel.value;
+  sel.innerHTML=db.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");
+  if(prevGroup&&db.groups.some(g=>g.id===prevGroup)) sel.value=prevGroup;
+  else if(!editingWordId&&selectedGroup!=="all"&&db.groups.some(g=>g.id===selectedGroup)) sel.value=selectedGroup;
+
+  const q=(document.getElementById("manageSearch")?.value||"").trim().toLowerCase();
+  let words=groupWords().filter(w=>!q||w.term.toLowerCase().includes(q)||w.meaning.toLowerCase().includes(q)||w.part.toLowerCase().includes(q));
+  document.getElementById("wordList").innerHTML=words.length?words.map(w=>`
+    <div class="wordrow">
+      <div><b>${esc(w.term)}</b><small>${esc(w.part)} · ${esc(w.meaning)}</small></div>
+      <div class="wordrow-actions">
+        <span class="pill">${esc(db.groups.find(g=>g.id===w.group)?.name||"")}</span>
+        <button class="secondary btn-sm" onclick="editWord('${esc(w.id)}')">✎ Sửa</button>
+        <button class="danger btn-sm" onclick="deleteWord('${esc(w.id)}')">✕ Xóa</button>
+      </div>
+    </div>`).join(""):'<p class="muted">Chưa có từ phù hợp trong phạm vi này.</p>';
+}
 function refreshAll(){renderGroups();buildDeck();renderManage();renderStreakAndStats();if(view==="game")startGame();}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="legal-english-vocabulary.json";a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.groups)||!Array.isArray(x.words))throw Error();db=x;save();selectedGroup="all";selectedPart="all";refreshAll();alert("Đã nhập dữ liệu.");}catch(err){alert("File JSON không đúng định dạng.");}};r.readAsText(f);e.target.value=""}
